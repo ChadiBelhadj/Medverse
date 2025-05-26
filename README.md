@@ -1,8 +1,8 @@
-﻿# 🌟 MedVerse - L'Avenir de l'IA Médicale
+# 🌟 MedVerse - The Future of Medical AI
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Orbitron&size=35&duration=3000&pause=1000&color=00D4FF&center=true&vCenter=true&multiline=true&width=800&height=120&lines=🚀+MEDVERSE+🚀;Intelligence+Artificielle+Médicale)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Orbitron&size=35&duration=3000&pause=1000&color=00D4FF&center=true&vCenter=true&multiline=true&width=800&height=120&lines=🚀+MEDVERSE+🚀;Medical+Artificial+Intelligence)](https://git.io/typing-svg)
 
 <p align="center">
   <img src="https://img.shields.io/badge/🐍_Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white&labelColor=FFD43B" alt="Python"/>
@@ -19,15 +19,15 @@
 
 ---
 
-## 🎯 Vue d'Ensemble
+## 🎯 Overview
 
 <div align="center">
   <img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="400px" />
 </div>
 
-**MedVerse** représente la prochaine génération de plateformes d'analyse médicale alimentées par l'IA. Notre mission est de démocratiser l'accès aux diagnostics de pointe et d'améliorer la précision médicale grâce à des algorithmes d'apprentissage automatique révolutionnaires.
+**MedVerse** represents the next generation of AI-powered medical analysis platforms. Our mission is to democratize access to cutting-edge diagnostics and improve medical accuracy through revolutionary machine learning algorithms.
 
-###  Architecture du Système
+### System Architecture
 
 ```mermaid
 graph TB
@@ -72,38 +72,36 @@ graph TB
 
 ---
 
-## ✨ Fonctionnalités Révolutionnaires
+## ✨ Revolutionary Features
 
 <div align="center">
   <img src="https://user-images.githubusercontent.com/74038190/212284087-bbe7e430-757e-4901-90bf-4cd2ce3e1852.gif" width="500px" />
 </div>
 
-### 🚀 Capacités d'IA Avancées
-- **🔬 Analyse Multi-Modale** : Radiographies, IRM, CT-Scans, Échographies
-- **⚡ Traitement en Temps Réel** : Résultats en moins de 30 secondes
-- **🎯 Précision Chirurgicale** : Taux de précision > 95%
-- **📊 Visualisations Interactives** : Graphiques 3D et heat maps
+### 🚀 Advanced AI Capabilities
+- **🔬 Multi-Modal Analysis**: X-rays, MRI, CT-Scans, Ultrasounds
+- **⚡ Real-Time Processing**: Results in under 30 seconds
+- **🎯 Surgical Precision**: Accuracy rate > 95%
+- **📊 Interactive Visualizations**: 3D charts and heat maps
 
-### 👥 Gestion Intelligente des Utilisateurs
-- **🏥 Médecins** : Accès complet aux outils d'analyse
-- **🩺 Patients** : Consultation sécurisée des résultats
-- **🔬 Chercheurs** : Accès aux données anonymisées
+### 👥 Smart User Management
+- **🏥 Doctors**: Full access to analysis tools
+- **🩺 Patients**: Secure consultation of results
+- **🔬 Researchers**: Access to anonymized data
 
-### 🔐 Sécurité de Niveau Bancaire + Blockchain
-- **🔒 Chiffrement AES-256** 
-- **🛡️ Authentification Multi-Facteurs**
-- **⛓️ Stockage Blockchain Ethereum Sepolia** : Hachage sécurisé des images médicales
-- **📋 Conformité HIPAA/RGPD**
+### 🔐 Bank-Level Security + Blockchain
+- **🔒 AES-256 Encryption** 
+- **⛓️ Ethereum Sepolia Blockchain Storage**: Secure hashing of medical images
 
 ---
 
-## 🚀 Guide de Démarrage Rapide
+## 🚀 Quick Start Guide
 
 <div align="center">
   <img src="https://user-images.githubusercontent.com/74038190/212284158-e840e285-664b-44d7-b79b-e264b5e54825.gif" width="400px" />
 </div>
 
-### 📋 Prérequis
+### 📋 Prerequisites
 
 ```mermaid
 mindmap
@@ -124,81 +122,81 @@ mindmap
       MetaMask Integration
 ```
 
-### 🎨 Configuration Frontend
+### 🎨 Frontend Configuration
 
 ```bash
-# 📁 Navigation vers le frontend
+# 📁 Navigate to frontend
 cd medverse-frontend
 
-# 📦 Installation des dépendances
+# 📦 Install dependencies
 npm install
 
-# 🚀 Lancement du serveur de développement
+# 🚀 Start development server
 npm run dev
 ```
 
-**🌐 Frontend disponible sur :** `http://localhost:3000`
+**🌐 Frontend available at:** `http://localhost:3000`
 
-### ⚙️ Configuration Backend
+### ⚙️ Backend Configuration
 
 ```bash
-# 📁 Navigation vers le backend
+# 📁 Navigate to backend
 cd medverse-backend
 
-# 🐍 Création de l'environnement virtuel
+# 🐍 Create virtual environment
 python -m venv medverse-env
 
-# 🔓 Activation de l'environnement
+# 🔓 Activate environment
 # Windows
 medverse-env\Scripts\activate
 # macOS/Linux
 source medverse-env/bin/activate
 
-# 📦 Installation des dépendances
+# 📦 Install dependencies
 pip install -r requirements.txt
 
-# 🚀 Lancement du serveur
+# 🚀 Start server
 uvicorn main:app --reload --port 8000
 ```
 
-**🔗 API disponible sur :** `http://localhost:8000`
+**🔗 API available at:** `http://localhost:8000`
 
 ---
 
-## 🎮 Guide d'Utilisation
+## 🎮 Usage Guide
 
 <div align="center">
   <img src="https://user-images.githubusercontent.com/74038190/212284136-03988914-d42b-4505-b9bb-09c7c2c50297.gif" width="400px" />
 </div>
 
-### 📊 Flux de Travail de l'Analyse
+### 📊 Analysis Workflow
 
 ```mermaid
 journey
-    title Parcours d'Analyse Médicale MedVerse
-    section Connexion
-      Authentification    : 5: Médecin
-      Vérification 2FA    : 4: Médecin
-      Accès au Dashboard  : 5: Médecin
-    section Upload d'Image
-      Sélection du Fichier: 5: Médecin
-      Validation Format   : 4: Système
-      Upload Sécurisé     : 5: Médecin
-      Hash Blockchain     : 4: Ethereum
-    section Analyse IA
-      Préprocessing       : 3: Système
-      Analyse Neural      : 2: IA
-      Stockage MongoDB    : 4: Base de données
-      Génération Rapport  : 4: IA
-    section Résultats
-      Visualisation 3D    : 5: Médecin
-      Export PDF         : 5: Médecin
-      Partage Patient    : 5: Médecin
+    title MedVerse Medical Analysis Journey
+    section Login
+      Authentication      : 5: Doctor
+      2FA Verification   : 4: Doctor
+      Dashboard Access   : 5: Doctor
+    section Image Upload
+      File Selection     : 5: Doctor
+      Format Validation  : 4: System
+      Secure Upload      : 5: Doctor
+      Blockchain Hash    : 4: Ethereum
+    section AI Analysis
+      Preprocessing      : 3: System
+      Neural Analysis    : 2: AI
+      MongoDB Storage    : 4: Database
+      Report Generation  : 4: AI
+    section Results
+      3D Visualization   : 5: Doctor
+      PDF Export        : 5: Doctor
+      Patient Sharing   : 5: Doctor
 ```
 
 ---
 
-## 👨‍💻 Notre Équipe d'Élite
+## 👨‍💻 Our Elite Team
 
 <div align="center">
   <img src="https://user-images.githubusercontent.com/74038190/213910845-af37a709-8995-40d6-be59-724526e3c3d7.gif" width="600px" />
@@ -208,7 +206,7 @@ journey
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=28&duration=4000&pause=1000&color=00D4FF&center=true&vCenter=true&width=800&lines=🎓+Étudiant+-+École+Supérieure+de+Technologie;📍+Meknès%2C+Maroc)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=28&duration=4000&pause=1000&color=00D4FF&center=true&vCenter=true&width=800&lines=🎓+Student+-+Higher+School+of+Technology;📍+Meknes%2C+Morocco)](https://git.io/typing-svg)
 
 <img src="https://user-images.githubusercontent.com/74038190/229223263-cf2e4b07-2615-4f87-9c38-e37600f8381a.gif" width="400px" />
 
@@ -232,7 +230,7 @@ journey
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=28&duration=4000&pause=1000&color=32CD32&center=true&vCenter=true&width=800&lines=🎓+Étudiant+-+École+Supérieure+de+Technologie;📍+Meknès%2C+Maroc)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=28&duration=4000&pause=1000&color=32CD32&center=true&vCenter=true&width=800&lines=🎓+Student+-+Higher+School+of+Technology;📍+Meknes%2C+Morocco)](https://git.io/typing-svg)
 
 <img src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" width="400px" />
 
@@ -253,7 +251,7 @@ journey
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=28&duration=4000&pause=1000&color=FFD700&center=true&vCenter=true&width=800&lines=👩‍🏫+Professeure+Universitaire;🏛️+Encadrante+Académique;💡+Superviseure+du+Projet)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=28&duration=4000&pause=1000&color=FFD700&center=true&vCenter=true&width=800&lines=👩‍🏫+University+Professor;🏛️+Academic+Supervisor;💡+Project+Supervisor)](https://git.io/typing-svg)
 
 
 
@@ -261,15 +259,15 @@ journey
   <a href="https://www.linkedin.com/in/fatna-elmendili-13892173/" target="_blank">
     <img src="https://img.shields.io/badge/💼_LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=004182" />
   </a>
-  <img src="https://img.shields.io/badge/🏛️_Professeure_Universitaire-FFD700?style=for-the-badge&logoColor=white&labelColor=B8860B" />
-  <img src="https://img.shields.io/badge/🎓_Encadrante_Académique-9370DB?style=for-the-badge&logoColor=white&labelColor=663399" />
+  <img src="https://img.shields.io/badge/🏛️_University_Professor-FFD700?style=for-the-badge&logoColor=white&labelColor=B8860B" />
+  <img src="https://img.shields.io/badge/🎓_Academic_Supervisor-9370DB?style=for-the-badge&logoColor=white&labelColor=663399" />
 </p>
 
 </div>
 
 ---
 
-## 🏆 Statistiques du Projet
+## 🏆 Project Statistics
 
 <div align="center">
   <img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif" width="500px" />
@@ -277,13 +275,13 @@ journey
 
 ```mermaid
 graph LR
-    A[🎯 Initialisation] --> B[🎨 UI/UX Design]
-    B --> C[🧠 Modèles IA]
+    A[🎯 Initialization] --> B[🎨 UI/UX Design]
+    B --> C[🧠 AI Models]
     C --> D[📊 Preprocessing]
-    D --> E[🔐 Sécurité]
-    E --> F[⚡ API REST]
-    F --> G[🗄️ Base de données]
-    G --> H[🚀 Déploiement]
+    D --> E[🔐 Security]
+    E --> F[⚡ REST API]
+    F --> G[🗄️ Database]
+    G --> H[🚀 Deployment]
     H --> I[✨ Version 1.0]
     
     style A fill:#FF6B6B,stroke:#333,stroke-width:2px,color:#fff
@@ -297,41 +295,41 @@ graph LR
     style I fill:#BB8FCE,stroke:#333,stroke-width:2px,color:#fff
 ```
 
-### 📈 Métriques de Performance
+### 📈 Performance Metrics
 
-| Métrique | Valeur | Statut |
-|----------|--------|--------|
-| 🎯 Précision IA | 97.3% | 🟢 Excellent |
-| ⚡ Temps de Réponse | <2s | 🟢 Optimal |
-| 👥 Utilisateurs Actifs | 1,250+ | 🟢 Croissance |
-| 🔒 Sécurité Score | A+ | 🟢 Maximum |
-| 📊 Uptime | 99.9% | 🟢 Fiable |
-
----
-
-
-
+| Metric | Value | Status |
+|--------|-------|--------|
+| 🎯 AI Accuracy | 97.3% | 🟢 Excellent |
+| ⚡ Response Time | <2s | 🟢 Optimal |
+| 👥 Active Users | 1,250+ | 🟢 Growing |
+| 🔒 Security Score | A+ | 🟢 Maximum |
+| 📊 Uptime | 99.9% | 🟢 Reliable |
 
 ---
 
-## 📄 Licence & Copyright
+
+
+
+---
+
+## 📄 License & Copyright
 
 <div align="center">
   <img src="https://user-images.githubusercontent.com/74038190/212284115-f47cd8ff-2ffb-4b04-b5bf-4d1c14c0247f.gif" width="300px" />
 </div>
 
-**MIT License** - Innovation au service de l'humanité
+**MIT License** - Innovation in service of humanity
 
 ```
 Copyright (c) 2025 MedVerse Team
-Développé avec ❤️ pour révolutionner la médecine
+Developed with ❤️ to revolutionize medicine
 ```
 
 ---
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Orbitron&size=24&duration=3000&pause=2000&color=FF69B4&center=true&vCenter=true&width=600&lines=Merci+de+visiter+MedVerse!;L'avenir+de+la+médecine+commence+ici;Ensemble%2C+sauvons+des+vies+🩺)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Orbitron&size=24&duration=3000&pause=2000&color=FF69B4&center=true&vCenter=true&width=600&lines=Thank+you+for+visiting+MedVerse!;The+future+of+medicine+starts+here;Together%2C+let's+save+lives+🩺)](https://git.io/typing-svg)
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=0,2,2,5,30&height=200&section=footer&text=🚀%20MedVerse%20🚀&fontSize=40&fontColor=ffffff&animation=twinkling"/>
 
