@@ -1,0 +1,37 @@
+import React, { useState } from 'react';
+import { Fab, Box } from '@mui/material';
+import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
+
+const LandingPage = () => {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <Box>
+      {/* Back to top button */}
+      <Fab 
+        color="primary" 
+        aria-label="back to top"
+        onClick={scrollToTop}
+        sx={{ 
+          position: 'fixed', 
+          bottom: 20, 
+          right: 20,
+          boxShadow: 3,
+          bgcolor: isDarkMode ? '#1976d2' : '#1976d2',
+          '&:hover': {
+            bgcolor: isDarkMode ? '#1565c0' : '#1565c0'
+          },
+          zIndex: 1000
+        }}
+      >
+        <ArrowUpwardIcon />
+      </Fab>
+    </Box>
+  );
+};
+
+export default LandingPage; 

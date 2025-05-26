@@ -1,0 +1,711 @@
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { useInView } from 'react-intersection-observer';
+import { useTheme } from '@mui/material/styles';
+import {
+  Container,
+  Typography,
+  Grid,
+  Card,
+  CardContent,
+  Button,
+  Box,
+  Paper,
+  Divider,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+  Icon,
+  Avatar,
+  List,
+  ListItem,
+  ListItemIcon,
+  ListItemText,
+  Chip,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Fab,
+} from '@mui/material';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import MedicalServicesIcon from '@mui/icons-material/MedicalServices';
+import PersonIcon from '@mui/icons-material/Person';
+import Science from '@mui/icons-material/Science';
+import Security from '@mui/icons-material/Security';
+import Speed from '@mui/icons-material/Speed';
+import AnalyticsIcon from '@mui/icons-material/Analytics';
+import ShieldIcon from '@mui/icons-material/Shield';
+import CodeIcon from '@mui/icons-material/Code';
+import StorageIcon from '@mui/icons-material/Storage';
+import DataObjectIcon from '@mui/icons-material/DataObject';
+import SchoolIcon from '@mui/icons-material/School';
+import LockIcon from '@mui/icons-material/Lock';
+import GroupsIcon from '@mui/icons-material/Groups';
+import Cloud from '@mui/icons-material/Cloud';
+import Language from '@mui/icons-material/Language';
+import Mouse from '@mui/icons-material/Mouse';
+import DeveloperModeIcon from '@mui/icons-material/DeveloperMode';
+import Person from '@mui/icons-material/Person';
+import CheckCircle from '@mui/icons-material/CheckCircle';
+import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
+
+interface TechItem {
+  name: string;
+  icon: React.ReactNode;
+  description: string;
+}
+
+interface TechCategories {
+  backend: TechItem[];
+  frontend: TechItem[];
+  ai: TechItem[];
+  blockchain: TechItem[];
+}
+
+const LandingPage: React.FC = () => {
+  const theme = useTheme();
+  const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState<'backend' | 'frontend' | 'ai' | 'blockchain'>('backend');
+  const [selectedTech, setSelectedTech] = useState<TechItem | null>(null);
+  const [openDialog, setOpenDialog] = useState(false);
+  const [language, setLanguage] = useState<'en' | 'fr'>('en');
+  const [isDarkMode, setIsDarkMode] = useState(true);
+
+  const handleTechClick = (tech: TechItem) => {
+    setSelectedTech(tech);
+    setOpenDialog(true);
+  };
+
+  const handleCloseDialog = () => {
+    setOpenDialog(false);
+  };
+
+  useEffect(() => {
+    // Initialize any scripts if needed
+    const sketchfabEmbedScript = document.createElement('script');
+    sketchfabEmbedScript.src = 'https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js';
+    sketchfabEmbedScript.async = true;
+    document.body.appendChild(sketchfabEmbedScript);
+    
+    return () => {
+      document.body.removeChild(sketchfabEmbedScript);
+    };
+  }, []);
+
+  const FadeInWhenVisible = ({ children, delay = 0 }: { children: React.ReactNode, delay?: number }) => {
+    const [ref, inView] = useInView({
+      triggerOnce: true,
+      threshold: 0.1,
+    });
+
+    return (
+      <motion.div
+        ref={ref}
+        initial={{ opacity: 0, y: 50 }}
+        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+        transition={{ duration: 0.7, delay }}
+      >
+        {children}
+      </motion.div>
+    );
+  };
+
+  const handleRoleSelect = (role: string) => {
+    localStorage.setItem('userRole', role);
+    navigate('/login');
+  };
+
+  const roles = [
+    {
+      title: 'Doctor',
+      description: 'Upload and analyze medical images, review AI-assisted diagnoses, and manage patient records.',
+      icon: <MedicalServicesIcon sx={{ fontSize: 60 }} />,
+      color: '#3f51b5',
+      backgroundColor: '#e8eaf6',
+    },
+    {
+      title: 'Patient',
+      description: 'Access preliminary AI results, view confirmed diagnoses, and schedule appointments with doctors.',
+      icon: <Person sx={{ fontSize: 60 }} />,
+      color: '#e91e63',
+      backgroundColor: '#fce4ec',
+    },
+    {
+      title: 'Researcher',
+      description: 'Access anonymized data, view statistics and analytics, and export datasets for research.',
+      icon: <Science sx={{ fontSize: 60 }} />,
+      color: '#9c27b0',
+      backgroundColor: '#f3e5f5',
+    },
+  ];
+
+  const features = [
+    {
+      title: 'AI-Powered Analysis',
+      description: 'Utilizes deep learning algorithms to analyze medical images with high accuracy',
+      icon: <AnalyticsIcon sx={{ fontSize: 50 }} />,
+      color: '#3f51b5',
+    },
+    {
+      title: 'Real-time Results',
+      description: 'Immediate preliminary results that help accelerate the diagnostic process',
+      icon: <Speed sx={{ fontSize: 50 }} />,
+      color: '#e91e63',
+    },
+    {
+      title: 'Secure & Private',
+      description: 'End-to-end encryption and compliance with healthcare data protection standards',
+      icon: <Security sx={{ fontSize: 50 }} />,
+      color: '#9c27b0',
+    },
+  ];
+
+  const technologies: TechCategories = {
+    backend: [
+      { name: 'FastAPI', icon: <CodeIcon />, description: 'High-performance Python web framework' },
+      { name: 'MongoDB', icon: <StorageIcon />, description: 'NoSQL document database' },
+    ],
+    frontend: [
+      { name: 'React.js', icon: <CodeIcon />, description: 'UI component library' },
+      { name: 'Material-UI', icon: <Mouse />, description: 'React UI framework' },
+      { name: 'TypeScript', icon: <CodeIcon />, description: 'Typed JavaScript superset' },
+      { name: 'Framer Motion', icon: <Mouse />, description: 'Animation library' },
+    ],
+    ai: [
+      { name: 'TensorFlow', icon: <AnalyticsIcon />, description: 'Deep learning framework' },
+      { name: 'PyTorch', icon: <DataObjectIcon />, description: 'Machine learning library' },
+      { name: 'Scikit-learn', icon: <AnalyticsIcon />, description: 'Machine learning toolkit' },
+      { name: 'NVIDIA CUDA', icon: <AnalyticsIcon />, description: 'GPU acceleration' },
+    ],
+    blockchain: [
+      { name: 'Ethereum Sepolia', icon: <ShieldIcon />, description: 'Test blockchain network' },
+      { name: 'Web3.js', icon: <DeveloperModeIcon />, description: 'Ethereum JavaScript API' },
+      { name: 'Solidity', icon: <CodeIcon />, description: 'Smart contract language' },
+      { name: 'MetaMask', icon: <ShieldIcon />, description: 'Blockchain wallet' },
+    ],
+  };
+
+  const founders = [
+    {
+      name: 'Omar Bouhaddach',
+      initials: 'OB',
+      title: 'Co-Founder',
+      description: 'Second year student in Artificial Intelligence and Emerging Technologies. Passionate about technology innovation. Omar combines his skills in AI to develop solutions that address current challenges in the medical sector.',
+      color: '#3f51b5',
+    },
+    {
+      name: 'Chadi Belhaj',
+      initials: 'CB',
+      title: 'Co-Founder',
+      description: 'Second year student in Artificial Intelligence and Emerging Technologies. Chadi is focused on emerging technologies and developing secure, intelligent tools that improve medical data management and support AI-assisted diagnostics.',
+      color: '#e91e63',
+    },
+  ];
+
+  const faqs = [
+    {
+      question: 'How is my data protected?',
+      answer: 'Your data is protected with AES-256 encryption both at rest and in transit. We implement blockchain-based audit trails and comply with GDPR and healthcare data protection regulations.',
+    },
+    {
+      question: 'What user roles are available?',
+      answer: 'Our platform supports three primary roles: Doctors (who can upload and analyze medical images), Patients (who can view their diagnoses and schedule appointments), and Researchers (who have access to anonymized data for research purposes).',
+    },
+    {
+      question: 'How accurate is the AI analysis?',
+      answer: 'Our AI models achieve over 95% accuracy in most diagnostic categories, continuously improving through machine learning. All AI results are verified by healthcare professionals before final diagnosis.',
+    },
+    {
+      question: 'Can I access the platform from any device?',
+      answer: 'Yes, our platform is fully responsive and accessible from any device with a modern web browser, including desktops, tablets, and smartphones.',
+    },
+    {
+      question: 'How does the blockchain integration work?',
+      answer: 'We use Ethereum Sepolia for creating immutable audit trails of all data access and modifications. This ensures transparent data governance and maintains a verifiable history of all interactions with sensitive medical information.',
+    },
+  ];
+
+  const toggleLanguage = () => {
+    setLanguage(prev => prev === 'en' ? 'fr' : 'en');
+  };
+
+  const toggleTheme = () => {
+    setIsDarkMode(prev => !prev);
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
+
+  return (
+    <>
+      <Box sx={{ 
+        bgcolor: isDarkMode ? '#121212' : '#f5f5f5', 
+        color: isDarkMode ? 'white' : '#333', 
+        overflow: 'hidden',
+        backgroundImage: 'radial-gradient(circle at 10% 20%, rgba(90, 92, 106, 0.1) 0%, rgba(32, 45, 58, 0.01) 81.3%)',
+        backgroundAttachment: 'fixed'
+      }}>
+        {/* Hero Section */}
+        <Box 
+          sx={{ 
+            minHeight: '100vh', 
+            display: 'flex', 
+            alignItems: 'center', 
+            pt: 4, 
+            pb: 8, 
+            position: 'relative',
+            background: 'linear-gradient(135deg, rgba(33, 37, 41, 0.95) 0%, rgba(18, 18, 18, 0.97) 100%)',
+            '&::before': {
+              content: '""',
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              background: 'url("https://www.transparenttextures.com/patterns/carbon-fibre.png")',
+              opacity: 0.1,
+              zIndex: 0
+            }
+          }}
+        >
+          {/* Content for Hero Section */}
+        </Box>
+
+        {/* Role Selection Section */}
+        <Box sx={{ py: 10, bgcolor: '#1a1a1a' }}>
+          {/* Content for Role Selection */}
+        </Box>
+
+        {/* Key Features Section */}
+        <Box sx={{ py: 10, bgcolor: '#121212' }}>
+          {/* Content for Key Features */}
+        </Box>
+
+        {/* Vision & Mission Section */}
+        <Box sx={{ py: 10, bgcolor: '#1a1a1a' }}>
+          {/* Content for Vision & Mission */}
+        </Box>
+        
+        {/* Technology Stack Section */}
+        <Box sx={{ 
+          py: 12, 
+          position: 'relative',
+          background: 'linear-gradient(135deg, #0f0f12 0%, #1a1a20 100%)',
+          '&::before': {
+            content: '""',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundImage: 'url("https://www.transparenttextures.com/patterns/carbon-fibre.png")',
+            opacity: 0.05,
+            zIndex: 0
+          },
+          overflow: 'hidden'
+        }}>
+          <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
+            {/* Tab content with smooth transitions */}
+            <Box 
+              sx={{ 
+                minHeight: '60vh',
+                position: 'relative'
+              }}
+            >
+              {(['backend', 'frontend', 'ai', 'blockchain'] as const).map((tab) => (
+                <motion.div
+                  key={tab}
+                  initial={false}
+                  animate={{ 
+                    opacity: activeTab === tab ? 1 : 0,
+                    y: activeTab === tab ? 0 : 20,
+                    scale: activeTab === tab ? 1 : 0.95,
+                  }}
+                  transition={{ duration: 0.5, ease: "easeOut" }}
+                  style={{ 
+                    position: activeTab === tab ? 'relative' : 'absolute',
+                    width: '100%',
+                    top: 0,
+                    display: activeTab === tab ? 'block' : 'none',
+                    zIndex: activeTab === tab ? 2 : 1
+                  }}
+                >
+                  <Grid container spacing={3}>
+                    {technologies[tab].map((tech: TechItem, index: number) => (
+                      <Grid item xs={12} sm={6} key={tech.name}>
+                        <motion.div
+                          initial={{ y: 30, opacity: 0 }}
+                          animate={{ y: 0, opacity: 1 }}
+                          transition={{ duration: 0.5, delay: index * 0.1 }}
+                        >
+                          <motion.div
+                            whileHover={{ 
+                              y: -8, 
+                              boxShadow: tab === 'backend' ? '0 15px 30px rgba(25, 118, 210, 0.2)' :
+                                        tab === 'frontend' ? '0 15px 30px rgba(233, 30, 99, 0.2)' :
+                                        tab === 'ai' ? '0 15px 30px rgba(156, 39, 176, 0.2)' :
+                                        '0 15px 30px rgba(76, 175, 80, 0.2)',
+                            }}
+                            transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                            style={{ borderRadius: '24px', cursor: 'pointer' }}
+                            onClick={() => handleTechClick(tech)}
+                          >
+                            <Paper
+                              elevation={0}
+                              sx={{
+                                p: 3.5,
+                                borderRadius: '24px',
+                                overflow: 'hidden',
+                                height: '100%',
+                                background: 'rgba(30, 30, 35, 0.5)',
+                                backdropFilter: 'blur(10px)',
+                                border: tab === 'backend' ? '1px solid rgba(25, 118, 210, 0.2)' :
+                                      tab === 'frontend' ? '1px solid rgba(233, 30, 99, 0.2)' :
+                                      tab === 'ai' ? '1px solid rgba(156, 39, 176, 0.2)' :
+                                      '1px solid rgba(76, 175, 80, 0.2)',
+                                transition: 'all 0.3s ease',
+                                position: 'relative',
+                                boxShadow: '0 4px 20px rgba(0, 0, 0, 0.15)',
+                                "&:hover": {
+                                  borderRadius: '24px',
+                                }
+                              }}
+                            >
+                              {/* Card content */}
+                            </Paper>
+                          </motion.div>
+                        </motion.div>
+                      </Grid>
+                    ))}
+                  </Grid>
+                </motion.div>
+              ))}
+            </Box>
+          </Container>
+        </Box>
+        
+        {/* Our Team Section */}
+        <Box sx={{ py: 10, bgcolor: '#1a1a1a' }}>
+          {/* Content for Team */}
+        </Box>
+
+        {/* FAQ Section */}
+        <Box sx={{ py: 10, bgcolor: '#121212' }}>
+          {/* Content for FAQ */}
+        </Box>
+
+        {/* Footer */}
+        <Box sx={{ py: 6, bgcolor: '#0a0a0a', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+          {/* Content for Footer */}
+        </Box>
+
+        {/* Technology Detail Dialog */}
+        <Dialog 
+          open={openDialog} 
+          onClose={handleCloseDialog}
+          PaperProps={{
+            sx: {
+              bgcolor: '#1e1e1e',
+              borderRadius: '16px',
+              maxWidth: '500px',
+              border: selectedTech && activeTab === 'backend' ? '1px solid rgba(25, 118, 210, 0.3)' :
+                     selectedTech && activeTab === 'frontend' ? '1px solid rgba(233, 30, 99, 0.3)' :
+                     selectedTech && activeTab === 'ai' ? '1px solid rgba(156, 39, 176, 0.3)' :
+                     selectedTech ? '1px solid rgba(76, 175, 80, 0.3)' : 'none',
+              boxShadow: '0 8px 30px rgba(0, 0, 0, 0.3)'
+            }
+          }}
+        >
+          {selectedTech && (
+            <>
+              <DialogTitle sx={{ 
+                pb: 1,
+                background: activeTab === 'backend' ? 'linear-gradient(90deg, #1a73e8, #64b5f6)' :
+                           activeTab === 'frontend' ? 'linear-gradient(90deg, #e91e63, #f48fb1)' :
+                           activeTab === 'ai' ? 'linear-gradient(90deg, #9c27b0, #ce93d8)' :
+                           'linear-gradient(90deg, #4caf50, #81c784)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 2,
+                fontWeight: 'bold'
+              }}>
+                <Avatar 
+                  sx={{ 
+                    bgcolor: activeTab === 'backend' ? 'rgba(25, 118, 210, 0.15)' :
+                            activeTab === 'frontend' ? 'rgba(233, 30, 99, 0.15)' :
+                            activeTab === 'ai' ? 'rgba(156, 39, 176, 0.15)' :
+                            'rgba(76, 175, 80, 0.15)', 
+                    color: activeTab === 'backend' ? '#1a73e8' :
+                           activeTab === 'frontend' ? '#e91e63' :
+                           activeTab === 'ai' ? '#9c27b0' :
+                           '#4caf50',
+                    width: 50,
+                    height: 50,
+                    boxShadow: activeTab === 'backend' ? '0 4px 12px rgba(25, 118, 210, 0.3)' :
+                              activeTab === 'frontend' ? '0 4px 12px rgba(233, 30, 99, 0.3)' :
+                              activeTab === 'ai' ? '0 4px 12px rgba(156, 39, 176, 0.3)' :
+                              '0 4px 12px rgba(76, 175, 80, 0.3)'
+                  }}
+                >
+                  {selectedTech?.icon}
+                </Avatar>
+                {selectedTech?.name}
+              </DialogTitle>
+              <DialogContent sx={{ py: 3 }}>
+                <Typography sx={{ color: 'white', mb: 3 }}>
+                  {selectedTech?.description}
+                </Typography>
+                
+                <Typography variant="h6" sx={{ mb: 2, color: 'white', opacity: 0.9, fontWeight: 'medium' }}>
+                  Key Features
+                </Typography>
+                
+                <Box sx={{ 
+                  bgcolor: 'rgba(0,0,0,0.2)', 
+                  p: 2, 
+                  borderRadius: '12px',
+                  mb: 3,
+                  border: '1px solid rgba(255,255,255,0.05)'
+                }}>
+                  <List disablePadding>
+                    {activeTab === 'backend' && selectedTech?.name === 'FastAPI' && (
+                      <>
+                        <ListItem sx={{ py: 1 }}>
+                          <ListItemIcon sx={{ minWidth: 36 }}>
+                            <CheckCircle fontSize="small" sx={{ color: '#4caf50' }} />
+                          </ListItemIcon>
+                          <ListItemText 
+                            primary="High Performance" 
+                            secondary="One of the fastest Python frameworks available"
+                            primaryTypographyProps={{ color: 'white', fontWeight: 'medium' }}
+                            secondaryTypographyProps={{ color: 'rgba(255,255,255,0.7)' }}
+                          />
+                        </ListItem>
+                        <ListItem sx={{ py: 1 }}>
+                          <ListItemIcon sx={{ minWidth: 36 }}>
+                            <CheckCircle fontSize="small" sx={{ color: '#4caf50' }} />
+                          </ListItemIcon>
+                          <ListItemText 
+                            primary="Easy API Documentation" 
+                            secondary="Automatic interactive API documentation"
+                            primaryTypographyProps={{ color: 'white', fontWeight: 'medium' }}
+                            secondaryTypographyProps={{ color: 'rgba(255,255,255,0.7)' }}
+                          />
+                        </ListItem>
+                        <ListItem sx={{ py: 1 }}>
+                          <ListItemIcon sx={{ minWidth: 36 }}>
+                            <CheckCircle fontSize="small" sx={{ color: '#4caf50' }} />
+                          </ListItemIcon>
+                          <ListItemText 
+                            primary="Type Hints" 
+                            secondary="Modern Python type hints for better code quality"
+                            primaryTypographyProps={{ color: 'white', fontWeight: 'medium' }}
+                            secondaryTypographyProps={{ color: 'rgba(255,255,255,0.7)' }}
+                          />
+                        </ListItem>
+                      </>
+                    )}
+                    
+                    {activeTab === 'backend' && selectedTech?.name === 'MongoDB' && (
+                      <>
+                        <ListItem sx={{ py: 1 }}>
+                          <ListItemIcon sx={{ minWidth: 36 }}>
+                            <CheckCircle fontSize="small" sx={{ color: '#4caf50' }} />
+                          </ListItemIcon>
+                          <ListItemText 
+                            primary="Document-Oriented" 
+                            secondary="Flexible schema for complex data models"
+                            primaryTypographyProps={{ color: 'white', fontWeight: 'medium' }}
+                            secondaryTypographyProps={{ color: 'rgba(255,255,255,0.7)' }}
+                          />
+                        </ListItem>
+                        <ListItem sx={{ py: 1 }}>
+                          <ListItemIcon sx={{ minWidth: 36 }}>
+                            <CheckCircle fontSize="small" sx={{ color: '#4caf50' }} />
+                          </ListItemIcon>
+                          <ListItemText 
+                            primary="Scalability" 
+                            secondary="Horizontal scaling through sharding"
+                            primaryTypographyProps={{ color: 'white', fontWeight: 'medium' }}
+                            secondaryTypographyProps={{ color: 'rgba(255,255,255,0.7)' }}
+                          />
+                        </ListItem>
+                        <ListItem sx={{ py: 1 }}>
+                          <ListItemIcon sx={{ minWidth: 36 }}>
+                            <CheckCircle fontSize="small" sx={{ color: '#4caf50' }} />
+                          </ListItemIcon>
+                          <ListItemText 
+                            primary="Rich Queries" 
+                            secondary="Powerful query language and aggregation framework"
+                            primaryTypographyProps={{ color: 'white', fontWeight: 'medium' }}
+                            secondaryTypographyProps={{ color: 'rgba(255,255,255,0.7)' }}
+                          />
+                        </ListItem>
+                      </>
+                    )}
+                    
+                    {/* Similar sections for frontend, AI and blockchain technologies */}
+                    {(activeTab === 'frontend' || activeTab === 'ai' || activeTab === 'blockchain') && (
+                      <>
+                        <ListItem sx={{ py: 1 }}>
+                          <ListItemIcon sx={{ minWidth: 36 }}>
+                            <CheckCircle fontSize="small" sx={{ color: '#4caf50' }} />
+                          </ListItemIcon>
+                          <ListItemText 
+                            primary="Feature 1" 
+                            secondary="Detailed description of this feature"
+                            primaryTypographyProps={{ color: 'white', fontWeight: 'medium' }}
+                            secondaryTypographyProps={{ color: 'rgba(255,255,255,0.7)' }}
+                          />
+                        </ListItem>
+                        <ListItem sx={{ py: 1 }}>
+                          <ListItemIcon sx={{ minWidth: 36 }}>
+                            <CheckCircle fontSize="small" sx={{ color: '#4caf50' }} />
+                          </ListItemIcon>
+                          <ListItemText 
+                            primary="Feature 2" 
+                            secondary="Detailed description of this feature"
+                            primaryTypographyProps={{ color: 'white', fontWeight: 'medium' }}
+                            secondaryTypographyProps={{ color: 'rgba(255,255,255,0.7)' }}
+                          />
+                        </ListItem>
+                        <ListItem sx={{ py: 1 }}>
+                          <ListItemIcon sx={{ minWidth: 36 }}>
+                            <CheckCircle fontSize="small" sx={{ color: '#4caf50' }} />
+                          </ListItemIcon>
+                          <ListItemText 
+                            primary="Feature 3" 
+                            secondary="Detailed description of this feature"
+                            primaryTypographyProps={{ color: 'white', fontWeight: 'medium' }}
+                            secondaryTypographyProps={{ color: 'rgba(255,255,255,0.7)' }}
+                          />
+                        </ListItem>
+                      </>
+                    )}
+                  </List>
+                </Box>
+                
+                <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.5)', display: 'block', textAlign: 'center' }}>
+                  Used in our platform for {activeTab === 'backend' ? 'server-side processing' : 
+                                            activeTab === 'frontend' ? 'user interface' : 
+                                            activeTab === 'ai' ? 'artificial intelligence' : 
+                                            'secure data tracking'}
+                </Typography>
+              </DialogContent>
+              <DialogActions sx={{ px: 3, pb: 3 }}>
+                <Button 
+                  onClick={handleCloseDialog} 
+                  sx={{ 
+                    color: 'white',
+                    borderRadius: '8px',
+                    px: 3,
+                    py: 1
+                  }}
+                >
+                  Close
+                </Button>
+                <Button 
+                  variant="contained"
+                  onClick={handleCloseDialog}
+                  sx={{ 
+                    borderRadius: '8px',
+                    px: 3,
+                    py: 1,
+                    background: activeTab === 'backend' ? 'linear-gradient(90deg, #1a73e8, #64b5f6)' :
+                                activeTab === 'frontend' ? 'linear-gradient(90deg, #e91e63, #f48fb1)' :
+                                activeTab === 'ai' ? 'linear-gradient(90deg, #9c27b0, #ce93d8)' :
+                                'linear-gradient(90deg, #4caf50, #81c784)',
+                    '&:hover': {
+                      background: activeTab === 'backend' ? 'linear-gradient(90deg, #1565c0, #42a5f5)' :
+                                  activeTab === 'frontend' ? 'linear-gradient(90deg, #c2185b, #ec407a)' :
+                                  activeTab === 'ai' ? 'linear-gradient(90deg, #7b1fa2, #ba68c8)' :
+                                  'linear-gradient(90deg, #388e3c, #66bb6a)'
+                    }
+                  }}
+                >
+                  Learn More
+                </Button>
+              </DialogActions>
+            </>
+          )}
+        </Dialog>
+
+        {/* Bouton de retour en haut avec animation extraordinaire */}
+        <Fab 
+          color="primary" 
+          aria-label="back to top"
+          onClick={scrollToTop}
+          sx={{ 
+            position: 'fixed', 
+            bottom: 20, 
+            right: 20,
+            boxShadow: 3,
+            bgcolor: isDarkMode ? '#1976d2' : '#1976d2',
+            '&:hover': {
+              bgcolor: isDarkMode ? '#1565c0' : '#1565c0',
+              transform: 'scale(1.1)',
+              boxShadow: '0 10px 20px rgba(0,0,0,0.25)'
+            },
+            zIndex: 1000,
+            transition: 'all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)',
+            animation: `
+              $pulse 2s infinite ease-in-out,
+              $float 6s infinite ease-in-out,
+              $spin 0.5s 1 linear
+            `,
+            '@keyframes pulse': {
+              '0%': { boxShadow: '0 0 0 0 rgba(25, 118, 210, 0.7)' },
+              '70%': { boxShadow: '0 0 0 10px rgba(25, 118, 210, 0)' },
+              '100%': { boxShadow: '0 0 0 0 rgba(25, 118, 210, 0)' }
+            },
+            '@keyframes float': {
+              '0%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+              '100%': { transform: 'translateY(0px)' }
+            },
+            '@keyframes spin': {
+              '0%': { transform: 'rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg)' }
+            },
+            '&::before': {
+              content: '""',
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              borderRadius: '50%',
+              background: 'radial-gradient(circle at center, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%)',
+              opacity: 0.6,
+              zIndex: -1,
+              animation: '$glow 1.5s infinite alternate'
+            },
+            '@keyframes glow': {
+              '0%': { transform: 'scale(1)', opacity: 0.6 },
+              '100%': { transform: 'scale(1.4)', opacity: 0 }
+            }
+          }}
+        >
+          <ArrowUpwardIcon sx={{ 
+            animation: '$bounce 2s infinite ease-in-out',
+            '@keyframes bounce': {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-5px)' }
+            }
+          }} />
+        </Fab>
+      </Box>
+    </>
+  );
+};
+
+export default LandingPage; 
