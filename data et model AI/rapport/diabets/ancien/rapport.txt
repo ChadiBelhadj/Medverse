@@ -1,0 +1,132 @@
+from reportlab.lib.pagesizes import A4
+from reportlab.lib import colors
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image
+from datetime import datetime
+
+def create_medical_report(patient_name, doctor_name, hospital_name):
+    pdf_filename = f"Rapport_Medical_{patient_name.replace(' ', '_')}.pdf"
+    doc = SimpleDocTemplate(pdf_filename, pagesize=A4)
+    
+    styles = getSampleStyleSheet()
+    title_style = ParagraphStyle(
+        "Title",
+        parent=styles["Title"],
+        fontSize=16,
+        textColor=colors.HexColor('#2B579A'),
+        alignment=1,
+        spaceAfter=20
+    )
+    
+    header_style = ParagraphStyle(
+        "Header",
+        parent=styles["Heading2"],
+        fontSize=12,
+        textColor=colors.HexColor('#2B579A'),
+        spaceAfter=10
+    )
+    
+    text_style = ParagraphStyle(
+        "BodyText",
+        parent=styles["BodyText"],
+        fontSize=10,
+        leading=14
+    )
+
+    current_date = datetime.now().strftime("%d/%m/%Y")
+    
+    # En-tête
+    header_info = [
+        ["RAPPORT MÉDICAL", ""],
+        [f"Hôpital: {hospital_name}", f"Date: {current_date}"],
+        [f"Patient: {patient_name}", f"Docteur: Dr. {doctor_name}"],
+        ["No. Dossier: MED-" + datetime.now().strftime("%Y%m%d%H%M"), ""]
+    ]
+
+    header_table = Table(header_info, colWidths=[300, 200])
+    header_table.setStyle(TableStyle([ 
+        ('FONT', (0, 0), (-1, -1), 'Helvetica'),
+        ('FONTSIZE', (0, 0), (-1, -1), 10),
+        ('TEXTCOLOR', (0, 0), (-1, -1), colors.HexColor('#2B579A')),
+        ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
+        ('FONTNAME', (0, 0), (0, 0), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, 0), (0, 0), 14),
+        ('SPAN', (0, 0), (1, 0)),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 12),
+    ]))
+
+    # Résultats des tests
+    test_data = [
+        ["Facteur", "Description", "Résultat", "Interprétation"],
+        ["Glycémie à jeun", "≥ 126 mg/dL", "126 mg/dL", "Seuil diagnostique du diabète"],
+        ["Test HbA1c", "≥ 6.5%", "6.5%", "Critère confirmé pour diabète"],
+        ["Test de tolérance au glucose", "≥ 200 mg/dL", "200 mg/dL", "Valeur anormale, signe de diabète"],
+        ["Glycosurie", "Présente chez les diabétiques non contrôlés", "Présente", "Signe de diabète non contrôlé"],
+        ["IMC", "> 30 augmente le risque de diabète", "40.0 (Obésité morbide)", "Obésité morbide"],
+        ["Hypertension", "≥ 140/90 mmHg souvent associée au diabète", "1.0 (Présente)", "Hypertension confirmée"],
+        ["Cholestérol élevé", "Facteur de risque cardiovasculaire", "1.0 (Présent)", "Cholestérol élevé, facteur de risque"],
+        ["Consultation de cholestérol", "Surveillance régulière du cholestérol", "1.0 (Effectuée)", "Surveillance régulière recommandée"],
+        ["Tabagisme", "Facteur de risque majeur", "1.0 (Présent)", "Fumeur, facteur de risque majeur"],
+        ["Accident vasculaire cérébral", "Non signalé", "0.0 (Absent)", "Pas d'AVC signalé"],
+        ["Maladie cardiaque ou attaque", "Non détectée", "0.0 (Absente)", "Pas de maladie cardiaque détectée"],
+        ["Activité physique", "Mode de vie sédentaire", "0.0 (Non actif)", "Mode de vie sédentaire"],
+        ["Consommation de fruits", "Insuffisante", "0.0 (Non consommé)", "Consommation insuffisante de fruits"],
+        ["Consommation de légumes", "Consommation régulière", "1.0 (Consommé)", "Consommation régulière de légumes"],
+        ["Consommation excessive d'alcool", "Absente", "0.0 (Absente)", "Absence de consommation excessive d'alcool"],
+        ["Accès aux soins de santé", "Disponible", "1.0 (Accès disponible)", "Accès aux soins médicaux disponible"],
+        ["Coût des soins", "Pas de barrière financière", "0.0 (Pas de barrière)", "Pas de barrières financières pour accéder aux soins"],
+        ["Santé perçue", "État de santé perçu", "5.0 (Mauvaise santé)", "État de santé perçu comme mauvais"],
+        ["Santé mentale", "Problèmes de santé mentale", "18.0 jours", "Problèmes de santé mentale présents"],
+        ["Santé physique", "Santé physique altérée", "15.0 jours", "Santé physique altérée, périodes d'invalidité"],
+        ["Difficulté à marcher", "Présente", "1.0 (Présente)", "Difficulté à marcher signalée"],
+        ["Sexe", "Femme", "0.0 (Femme)", "Sexe féminin"],
+        ["Âge", "Âge incorrect", "9.0 (Pas réaliste)", "Âge incorrect ou mal interprété"],
+        ["Éducation", "Niveau secondaire", "4.0 (Niveau secondaire)", "Niveau d'éducation secondaire"],
+        ["Revenu", "Revenu faible", "3.0 (Bas)", "Revenu faible"]
+    ]
+
+    results_table = Table(test_data, colWidths=[150, 200, 100, 200])
+    results_table.setStyle(TableStyle([ 
+        ('FONT', (0, 0), (-1, -1), 'Helvetica'),
+        ('FONTSIZE', (0, 0), (-1, -1), 10),
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#2B579A')),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
+        ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+        ('GRID', (0, 0), (-1, -1), 1, colors.black),
+        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+    ]))
+
+    # Signature
+    signature_text = """
+    Signature du médecin:
+    
+    _______________________
+    Dr. {doctor}
+    No. Ordre: XXXXX
+    Date: {date}
+    """.format(doctor=doctor_name, date=current_date)
+
+    content = [
+        header_table,
+        Spacer(1, 20),
+        Paragraph("RÉSULTATS D'ANALYSES", title_style),
+        Spacer(1, 10),
+        results_table,
+        Spacer(1, 30),
+        Paragraph("Observations:", header_style),
+        Spacer(1, 40),
+        Paragraph("_" * 50, text_style),
+        Spacer(1, 40),
+        Paragraph(signature_text, text_style)
+    ]
+
+    doc.build(content)
+    return pdf_filename
+
+# Utilisation
+rapport = create_medical_report(
+    patient_name="Jean Dupont",
+    doctor_name="Marie Martin",
+    hospital_name="Centre Hospitalier Universitaire"
+)
+print(f"Rapport généré: {rapport}")

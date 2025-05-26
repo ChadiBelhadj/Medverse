@@ -1,0 +1,5 @@
+node_modules
+.DS_Store
+Backend/tf_env
+Backend/venv
+Backend/uploads/*

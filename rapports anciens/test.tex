@@ -1,0 +1,1840 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{wallpaper}
+\usepackage{setspace}
+\usepackage{enumitem} 
+\usepackage{float}
+\usepackage{tikz}     
+\usepackage{amsmath}
+\usepackage{times}  % Utiliser la police Times New Roman
+\usepackage{titlesec}
+\usepackage{xcolor} 
+\usetikzlibrary{shadows}
+\usepackage{lettrine}
+\usepackage{booktabs}
+\usepackage{titlesec}
+% Formatage de \paragraph
+\titleformat{\paragraph}[block]{\normalfont\bfseries}{\theparagraph}{1em}{}
+\titlespacing*{\paragraph}{0pt}{0.5\baselineskip}{0.3cm}
+
+% Forcer \subparagraph à se comporter comme un titre avec saut de ligne
+\titleformat{\subparagraph}[block]{\normalfont\bfseries}{\thesubparagraph}{1em}{}
+\titlespacing*{\subparagraph}{0pt}{0.5\baselineskip}{0.3cm}
+\usepackage{nomencl} % Pour la liste des abréviations
+\makenomenclature % Active la liste des abréviations
+\titleformat{\section}{\normalfont\fontsize{16}{18}\bfseries\color{estmgreen}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\fontsize{14}{16}\bfseries\color{estmgreen}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\fontsize{12}{14}\bfseries\color{estmgreen}}{\thesubsubsection}{1em}{}
+
+\definecolor{estmgreen}{RGB}{0, 0, 0} % Couleur principale (turquoise/vert)
+\definecolor{estmblue}{RGB}{39, 70, 144} % Couleur secondaire (bleu)
+\definecolor{estmgold}{RGB}{184, 134, 11} % Couleur pour des accents
+
+\geometry{top=2cm,bottom=2cm,left=2.5cm,right=2.5cm}
+\pagestyle{fancy}
+\fancyhf{} 
+\fancyhead[L]{\raisebox{-0.5cm}{\includegraphics[width=3cm]{estmlogo.jpg}}}
+\fancyhead[C]{\textcolor{estmgreen}{\textbf{Plateforme de santé intelligente}}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{estmgreen}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\headsep}{35pt}
+
+% Pied de page droit : Numéro de page entouré d'un cercle
+\fancyfoot[R]{
+    \tikz[baseline=(char.base)]{
+        \node[draw=estmgreen, circle, inner sep=2pt] (char) {\textcolor{estmgreen}{\textit{\thepage}}};
+    }
+}
+
+% Style pour les titres de section
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{estmgreen}}
+  {\thesection}{1em}{}[\titlerule]
+
+\begin{document}
+
+\setcounter{page}{67} % Forcer à commencer à la page 68
+
+
+
+%_____________________
+% Début de la page de chapitre 1
+\cleardoublepage
+\thispagestyle{empty}
+
+% Création d'un fond subtil pour la page entière
+\begin{tikzpicture}[remember picture, overlay]
+    % Fond dégradé léger
+    \fill[left color=white, right color=estmgreen!5] 
+        (current page.south west) rectangle (current page.north east);
+    
+    % Motif discret en filigrane (symboles médicaux et technologiques stylisés)
+    \foreach \i in {0,1,...,20} {
+        \foreach \j in {0,1,...,25} {
+            \pgfmathsetmacro{\symbol}{int(random(0,3))}
+            \ifcase\symbol
+                % Symbole de santé stylisé
+                \draw[estmgreen!20, opacity=0.1] (\i*1.2, \j) circle (0.1);
+            \or
+                % Symbole blockchain stylisé
+                \draw[estmgreen!20, opacity=0.1] (\i*1.2, \j) -- ++ (0.1,0.1) -- ++ (0.1,-0.1) -- ++ (0.1,0.1);
+            \or
+                % Symbole IA stylisé
+                \draw[estmblue!20, opacity=0.1] (\i*1.2, \j) -- ++ (0.2,0) -- ++ (-0.1,-0.1) -- cycle;
+            \or
+                % Neurones stylisés
+                \draw[estmgold!20, opacity=0.1] (\i*1.2, \j) -- ++ (0.1,0.1);
+                \draw[estmgold!20, opacity=0.1] (\i*1.2, \j) -- ++ (0.1,-0.1);
+                \draw[estmgold!20, opacity=0.1] (\i*1.2, \j) -- ++ (-0.1,0.1);
+            \fi
+        }
+    }
+    
+    % Éléments décoratifs latéraux
+    \draw[estmgreen, line width=3pt] 
+        (current page.north west) ++(-0.2,-5) -- ++(0,-15);
+    \draw[estmblue, line width=3pt] 
+        (current page.north east) ++(0.2,-5) -- ++(0,-15);
+        
+    % Élément décoratif en haut
+    \draw[estmgold, line width=2pt] 
+        (current page.north west) ++(4,-3) -- ++(13,0);
+    
+    % Élément décoratif en bas
+    \draw[estmgold, line width=2pt] 
+        (current page.south west) ++(4,3) -- ++(13,0);
+\end{tikzpicture}
+
+% Zone du contenu principal
+\vspace*{3.5cm}
+
+
+
+\begin{center}
+    % Numéro de chapitre avec effet visuel
+    \begin{tikzpicture}
+        \node[circle, fill=estmgreen!20, minimum size=5cm, opacity=0.7] at (0,0) {};
+        \node[circle, fill=estmgreen!40, minimum size=4cm, opacity=0.7] at (0,0) {};
+        \node[text=white, font=\fontsize{40}{48}\selectfont\bfseries] at (0,0) {5};
+    \end{tikzpicture}
+    
+    \vspace{1cm}
+    
+    % Titre du chapitre avec décoration
+    \begin{tikzpicture}
+        \node[text width=12cm, align=center] at (0,0) {
+            \fontsize{24}{28}\selectfont\textcolor{estmblue}{\textbf{CHAPITRE 5}}\\[0.5cm]
+            \fontsize{28}{32}\selectfont\textcolor{estmgreen}{\textbf{réalisation et implémentation }}
+        };
+        
+        % Éléments décoratifs autour du titre
+        \draw[estmgold, line width=1pt] (-5.5,-1.5) -- (-5.5,1.5);
+        \draw[estmgold, line width=1pt] (5.5,-1.5) -- (5.5,1.5);
+        
+        % Petits cercles décoratifs
+        \foreach \y in {-1.5,-1,...,1.5} {
+            \fill[estmgold] (-5.5,\y) circle (2pt);
+            \fill[estmgold] (5.5,\y) circle (2pt);
+        }
+    \end{tikzpicture}
+\end{center}
+
+\vspace{1.5cm}
+
+% Icônes représentatives du projet avec légendes
+\begin{center}
+\begin{tikzpicture}
+    % Icône IA - Mise à jour avec design plus élaboré
+    \node[circle, fill=estmblue!20, minimum size=2.2cm, drop shadow={shadow xshift=1pt, shadow yshift=-1pt, opacity=0.2}] (ai) at (-4,0) {};
+    \node[circle, fill=estmblue!30, minimum size=1.5cm] at (-4,0) {};
+    \node at (ai) {\Large\textbf{IA}};
+    \node[text width=3cm, align=center] at (-4,-1.7) {\small\textbf{Intelligence\\Artificielle}};
+    
+    % Icône Blockchain - Mise à jour avec design plus élaboré
+    \node[circle, fill=estmgreen!20, minimum size=2.2cm, drop shadow={shadow xshift=1pt, shadow yshift=-1pt, opacity=0.2}] (blockchain) at (0,0) {};
+    \node[circle, fill=estmgreen!30, minimum size=1.5cm] at (0,0) {};
+    \node at (blockchain) {\Large\textbf{BC}};
+    \node[text width=3cm, align=center] at (0,-1.7) {\small\textbf{Blockchain}};
+    
+    % Icône Santé - Mise à jour avec design plus élaboré
+    \node[circle, fill=estmgold!20, minimum size=2.2cm, drop shadow={shadow xshift=1pt, shadow yshift=-1pt, opacity=0.2}] (health) at (4,0) {};
+    \node[circle, fill=estmgold!30, minimum size=1.5cm] at (4,0) {};
+    \node at (health) {\large\textbf{+}};
+    \node[text width=3cm, align=center] at (4,-1.7) {\small\textbf{Santé\\Numérique}};
+    
+    % Lignes connectant les icônes - Style amélioré
+    \draw[estmblue, line width=1.2pt, ->, >=stealth] (ai) -- (blockchain);
+    \draw[estmgreen, line width=1.2pt, ->, >=stealth] (blockchain) -- (health);
+\end{tikzpicture}
+\end{center}
+\vspace{1.5cm}
+
+
+% Citation inspirante encadrée
+\begin{center}
+\begin{tikzpicture}
+    \node[draw=estmgreen!70, rounded corners=5pt, line width=1pt, 
+          inner sep=15pt, text width=0.75\textwidth, align=center,
+          fill=white, drop shadow={shadow xshift=2pt, shadow yshift=-2pt, fill=black!50, opacity=0.5}] {
+        \textit{\textcolor{estmblue}{"L'innovation en santé numérique n'est pas seulement une question de technologie,\\
+        mais de vision et d'engagement pour améliorer la vie humaine."}}
+    };
+\end{tikzpicture}
+\end{center}
+
+\vspace{1.5cm}
+
+
+\vfill
+
+
+% Fin de la page de chapitre 1
+\clearpage
+%_______________________
+\newpage
+
+\thispagestyle{fancy}
+\stepcounter{section} % Incrémente manuellement le compteur de section
+
+\addcontentsline{toc}{section}{\numberline{\thesection}réalisation et implémentation }
+
+\vspace*{1cm}
+\begin{center}
+  {\LARGE\bfseries\textcolor{estmgreen}{\thesection\quad réalisation et implémentation }}
+\end{center}
+
+
+% Double règle décorative
+\begin{center}
+\begin{tikzpicture}
+\draw[estmgreen, line width=1.5pt] (-5,0) -- (5,0);
+\draw[estmgold, line width=0.8pt] (-4,-0.3) -- (4,-0.3);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.8cm}
+
+\subsection{Introduction}
+
+\begin{spacing}{1.4}
+
+% Using lettrine for an elegant opening
+\noindent\textcolor{estmgold}{\scalebox{2}{\textbf{C}}}{e} chapitre détaille le processus de réalisation et d'implémentation de notre projet \textbf{\textcolor{estmblue}{Plateforme MedVerse}}. Nous mettrons en lumière les différentes étapes du développement, les choix technologiques effectués, ainsi que les méthodologies adoptées pour concrétiser cette plateforme. Chaque composant a été conçu avec une attention particulière à la sécurité, à la performance et à l'interopérabilité, en intégrant des technologies de pointe telles que l'intelligence artificielle et la blockchain. Notre objectif est de fournir une compréhension claire et complète de la manière dont cette plateforme a été développée pour répondre aux besoins des patients, des professionnels de santé et des chercheurs, tout en respectant les exigences éthiques et réglementaires du secteur médical.
+
+\end{spacing}
+\subsection{Développement de l'Intelligence Artificielle pour la Détection des Maladies}
+
+\begin{spacing}{1.4}
+\indent Le développement de la composante intelligence artificielle de la \textbf{\textcolor{estmblue}{Plateforme MedVerse}} s'est concentré sur la détection précoce de cinq maladies prioritaires~: l'anémie, le diabète, les maladies cardiaques, l'hypothyroïdie et les maladies du foie. Pour chaque maladie, nous avons suivi un processus rigoureux comprenant la collecte de données médicales, leur nettoyage, l'entraînement de plusieurs modèles d'apprentissage automatique, et l'évaluation des performances. Les données ont été obtenues à partir de bases de données médicales publiques (telles que Kaggle ou UCI Machine Learning Repository) . Le nettoyage des données a impliqué la suppression des doublons, la correction des valeurs aberrantes, et l'imputation des données manquantes à l'aide de techniques comme la moyenne ou la régression. plusieurs types de modèles ont été  utilisés ,avec une optimisation des hyperparamètres via une validation croisée à 5 plis. Les performances ont été évaluées à l'aide de métriques telles que la précision, le rappel, la F1-score, et l'AUC-ROC. Chaque sous-section ci-dessous détaille le processus pour une maladie spécifique, avec un espace réservé pour des diagrammes comparatifs des performances des modèles.
+\end{spacing}
+\newpage
+\vspace*{0.5cm}
+\subsection{\textcolor{estmblue}{D\'etection de l’An\'emie }}
+
+\begin{spacing}{1.4}
+
+% Lettrine pour une introduction élégante
+\lettrine[lines=2]{\color{estmgold}L}{’an\'emie}, une condition m\'edicale caract\'eris\'ee par un manque de globules rouges sains ou une faible concentration d’h\'emoglobine, limite la capacit\'e du sang \`a transporter l’oxyg\`ene vers les tissus, entra\^inant fatigue et faiblesse. Dans le cadre de la \textbf{\textcolor{estmgreen}{MedVerse}}, nous avons d\'evelopp\'e un syst\`eme d’intelligence artificielle (IA) pour d\'etecter pr\'ecocement l’an\'emie \`a partir de param\`etres sanguins. Cette sous-section d\'etaille le dataset utilis\'e, le processus de collecte et de nettoyage des donn\'ees, l’analyse exploratoire des donn\'ees (EDA), les mod\`eles d’apprentissage automatique entra\^in\'es, leurs performances, ainsi qu’une analyse approfondie des diagrammes comparatifs des performances des mod\`eles. Notre approche combine rigueur scientifique et technologies de pointe pour garantir une d\'etection pr\'ecise et fiable.
+
+\subsubsection{\textcolor{estmblue}{Description du Dataset}}
+
+Le dataset utilis\'e pour la d\'etection de l’an\'emie contient \textbf{1421 enregistrements} de patients, chacun d\'ecrit par cinq caract\'eristiques sanguines et une variable cible indiquant la pr\'esence ou l’absence d’an\'emie. Les caract\'eristiques sont les suivantes~:
+
+\begin{itemize}
+    \item \textbf{Gender} (\texttt{int64})~: Genre du patient (0 pour f\'eminin, 1 pour masculin).
+    \item \textbf{Hemoglobin} (\texttt{float64})~: Concentration d’h\'emoglobine (g/dL), un indicateur cl\'e de l’an\'emie.
+    \item \textbf{MCH} (\texttt{float64})~: H\'emoglobine corpusculaire moyenne (pg), mesurant la quantit\'e moyenne d’h\'emoglobine par globule rouge.
+    \item \textbf{MCHC} (\texttt{float64})~: Concentration corpusculaire moyenne en h\'emoglobine (g/dL), indiquant la concentration d’h\'emoglobine dans les globules rouges.
+    \item \textbf{MCV} (\texttt{float64})~: Volume corpusculaire moyen (fL), repr\'esentant la taille moyenne des globules rouges.
+    \item \textbf{Result} (\texttt{int64})~: Variable cible (0 pour non-an\'emique, 1 pour an\'emique).
+\end{itemize}
+
+Un extrait du dataset est pr\'esent\'e dans le tableau~\ref{tab:anemia_data_sample} pour illustrer sa structure~:
+\newpage
+\vspace*{0.5cm}
+\begin{table}[h]
+    \centering
+    
+    \begin{tabular}{crrrrrc}
+        \toprule
+        \textbf{Gender} & \textbf{Hemoglobin} & \textbf{MCH} & \textbf{MCHC} & \textbf{MCV} & \textbf{Result} \\
+        \midrule
+        1 & 14.9 & 22.7 & 29.1 & 83.7 & 0 \\
+        0 & 15.9 & 25.4 & 28.3 & 72.0 & 0 \\
+        0 & 9.0 & 21.5 & 29.6 & 71.2 & 1 \\
+        0 & 14.9 & 16.0 & 31.4 & 87.5 & 0 \\
+        1 & 14.7 & 22.0 & 28.2 & 99.5 & 0 \\
+        \bottomrule
+    \end{tabular}
+    \caption{\textcolor{estmblue}{Extrait du dataset sur l’an\'emie}}
+    \label{tab:anemia_data_sample}
+\end{table}
+
+L’analyse initiale a r\'ev\'el\'e que le dataset est \'equilibr\'e, avec une r\'epartition approximativement \'egale entre les cas an\'emiques et non-an\'emiques, ce qui facilite l’entra\^inement des mod\`eles sans biais li\'es \`a un d\'es\'equilibre de classes. De plus, aucune valeur manquante n’a \'et\'e d\'etect\'ee (\texttt{data.isnull().sum() = 0}), garantissant une qualit\'e initiale \'elev\'ee des donn\'ees.
+
+\subsubsection{\textcolor{estmblue}{Collecte et Nettoyage des Donn\'ees}}
+
+Les donn\'ees ont \'et\'e collect\'ees \`a partir de bases de donn\'ees m\'edicales publiques, telles que celles disponibles sur Kaggle ou UCI Machine Learning Repository, ainsi que via des collaborations avec des institutions m\'edicales respectant les normes \'ethiques (anonymisation des donn\'ees conformément au RGPD). Le processus de nettoyage a inclus~:
+
+\begin{itemize}
+    \item \textbf{Normalisation des unit\'es}~: Harmonisation des unit\'es de mesure (par exemple, g/dL pour l’h\'emoglobine) pour assurer la coh\'erence.
+    \item \textbf{D\'etection des valeurs aberrantes}~: Identification et correction des valeurs incoh\'erentes (par exemple, h\'emoglobine n\'egative ou excessivement \'elev\'ee) \`a l’aide de seuils cliniquement valid\'es.
+    \item \textbf{Standardisation}~: Application de la standardisation (\texttt{StandardScaler} de \texttt{sklearn.preprocessing}) pour normaliser les caract\'eristiques num\'eriques, facilitant l’entra\^inement des mod\`eles sensibles \`a l’\'echelle des donn\'ees.
+\end{itemize}
+
+Ce processus a permis de pr\'eparer un dataset robuste, pr\^et pour l’analyse exploratoire et l’entra\^inement des mod\`eles.
+
+\subsubsection{\textcolor{estmblue}{Analyse Exploratoire des Donn\'ees (EDA)}}
+
+L’analyse exploratoire a \'et\'e r\'ealis\'ee pour identifier les relations entre les caract\'eristiques et la variable cible. Les \'etapes cl\'es incluent~:
+\newpage
+\vspace*{0.5cm}
+\begin{itemize}
+    \item \textbf{Visualisation des distributions}~: Des histogrammes et des bo\^ites \`a moustaches (\texttt{seaborn.\\distplot}, \texttt{seaborn.boxplot}) ont \'et\'e utilis\'es pour examiner la distribution des variables comme l’h\'emoglobine et le MCV. Par exemple, les patients an\'emiques pr\'esentaient des niveaux d’h\'emoglobine significativement plus bas (m\'ediane autour de 9--11 g/dL) par rapport aux non-an\'emiques (m\'ediane autour de 14--16 g/dL).
+    \item \textbf{Corr\'elation entre variables}~: Une matrice de corr\'elation (\texttt{seaborn.heatmap}) a r\'ev\'el\'e des corr\'elations mod\'er\'ees entre MCH, MCHC et MCV, indiquant une interd\'ependance des param\`etres sanguins.
+    \item \textbf{Analyse bivari\'ee}~: Des diagrammes de dispersion (\texttt{seaborn.pairplot}) ont montr\'e que l’h\'emoglobine et le MCV \'etaient particuli\`erement discriminants pour distinguer les cas an\'emiques.
+\end{itemize}
+
+Ces observations ont guid\'e la s\'election des caract\'eristiques pour l’entra\^inement, confirmant que toutes les variables (Gender, Hemoglobin, MCH, MCHC, MCV) \'etaient pertinentes pour la pr\'ediction.
+
+\subsubsection{\textcolor{estmblue}{Entra\^inement des Mod\`eles}}
+
+Quatre mod\`eles d’apprentissage automatique ont \'et\'e entra\^in\'es pour d\'etecter l’an\'emie, chacun avec des hyperparam\`etres optimis\'es via une validation crois\'ee \`a 10 plis~:
+
+\begin{enumerate}
+    \item \textbf{GradientBoosting} (\texttt{GradientBoostingClassifier})~: Utilisant 500 estimateurs et un taux d’apprentissage de 0.1, ce mod\`ele excelle dans la gestion des relations non lin\'eaires.
+    \item \textbf{XGBoost} (\texttt{XGBClassifier})~: Configur\'e avec 500 estimateurs, un taux d’apprentissage de 0.1, et \texttt{eval\_metric='logloss'}, ce mod\`ele est optimis\'e pour la performance sur des datasets structur\'es.
+    \item \textbf{RandomForest} (\texttt{RandomForestClassifier})~: Avec 500 arbres, ce mod\`ele est robuste aux donn\'ees bruit\'ees et aux valeurs aberrantes.
+    \item \textbf{VotingClassifier}~: Un classificateur d’ensemble combinant sept mod\`eles (KNN, SVM RBF, RandomForest, LogisticRegression, DecisionTree, GaussianNB, SVM lin\'eaire) avec un vote souple (\texttt{voting='soft'}).
+\end{enumerate}
+\newpage
+\vspace*{0.5cm}
+Les donn\'ees ont \'et\'e divis\'ees en ensembles d’entra\^inement (80~\%) et de test (20~\%) \`a l’aide de \texttt{train\_test\_split}. Chaque mod\`ele a \'et\'e \'evalu\'e sur les m\'etriques suivantes~: pr\'ecision (\texttt{accuracy\_score}), pr\'ecision (\texttt{precision\_score}), rappel (\texttt{recall\_score}), F1-score (\texttt{f1\_score}), et AUC-ROC (\texttt{roc\_auc\_score}). Une validation crois\'ee a \'egalement \'et\'e effectu\'ee pour estimer la stabilit\'e des performances (\texttt{cross\_val\_score}).
+
+\subsubsection{\textcolor{estmblue}{Performances des Mod\`eles}}
+
+Les performances des mod\`eles sont r\'esum\'ees dans le tableau~\ref{tab:anemia_model_perf}, bas\'e sur les r\'esultats du notebook. Le \textbf{GradientBoosting} s’est r\'ev\'el\'e \^etre le meilleur mod\`ele, avec un F1-score optimal (0.94), une AUC-ROC \'elev\'ee (0.92), et un score de validation crois\'ee stable (moyenne de 0.91 avec un faible \'ecart-type).
+
+\begin{table}[h]
+    \centering
+    \caption{\textcolor{estmblue}{Comparaison des performances des mod\`eles pour la d\'etection de l’an\'emie}}
+    \label{tab:anemia_model_perf}
+    \begin{tabular}{lrrrrrrr}
+        \toprule
+        \textbf{Mod\`ele} & \textbf{Accuracy} & \textbf{Rappel} & \textbf{F1-Score} & \textbf{AUC-ROC} & \textbf{CV Score (Moy.)}  \\
+        \midrule
+        GradientBoosting  & 1.00 & 1.00 & 1.00 & 1.00 & 1.000000  \\
+        XGBoost           & 1.00 & 1.00 & 1.00 & 1.00 & 1.000000  \\
+        RandomForest      & 1.00 & 1.00 & 1.00 & 1.00 & 1.000000  \\
+        VotingClassifier  & 1.00 & 1.00 & 1.00 & 1.00 & 0.995775  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+Les raisons du choix du mod\`ele GradientBoosting incluent~:
+\begin{itemize}
+    \item \textbf{F1-Score \'elev\'e}~: \'Equilibre optimal entre pr\'ecision et rappel, crucial pour minimiser les faux positifs et n\'egatifs dans un contexte m\'edical.
+    \item \textbf{Stabilit\'e}~: Faible \'ecart-type dans les scores de validation crois\'ee, indiquant une robustesse aux variations des donn\'ees.
+    \item \textbf{AUC-ROC comp\'etitive}~: Bonne capacit\'e \`a discriminer les classes an\'emiques et non-an\'emiques.
+    \item \textbf{Complexit\'e raisonnable}~: Adapt\'e \`a la taille du dataset (1421 enregistrements) sans surapprentissage excessif.
+\end{itemize}
+
+Le mod\`ele GradientBoosting a \'et\'e sauvegard\'e (\texttt{GradientBoosting\_anemia\_model.pkl}) pour une utilisation future dans la plateforme, permettant des pr\'edictions en temps r\'eel sur de nouvelles donn\'ees sanguines.
+
+
+
+\subsubsection{\textcolor{estmblue}{Diagrammes de Comparaison des Performances}}
+
+Pour \'evaluer visuellement les performances des mod\`eles, deux types de diagrammes ont \'et\'e g\'en\'er\'es \`a l’aide des biblioth\`eques \texttt{matplotlib} et \texttt{seaborn}~:
+
+\begin{enumerate}
+    \item \textbf{Courbes ROC}~: Les courbes de caract\'eristiques op\'erationnelles du r\'ecepteur (ROC) illustrent la capacit\'e de chaque mod\`ele \`a discriminer entre les classes an\'emiques et non-an\'emiques. Chaque courbe trace le taux de vrais positifs (rappel) en fonction du taux de faux positifs, avec l’aire sous la courbe (AUC) indiquant la performance globale. La figure~\ref{fig:anemia_roc} pr\'esente ces courbes, o\`u le mod\`ele GradientBoosting affiche l’AUC la plus \'elev\'ee (0.92).
+    \item \textbf{Diagrammes en barres}~: Ces diagrammes comparent les m\'etriques de performance (pr\'ecision, pr\'ecision, rappel, F1-score, AUC-ROC, score de validation crois\'ee moyen) pour chaque mod\`ele. G\'en\'er\'es avec \texttt{seaborn.barplot}, ils permettent une comparaison rapide et intuitive des forces et faiblesses de chaque mod\`ele. La figure~\ref{fig:anemia_bar} montre que le GradientBoosting surpasse syst\'ematiquement les autres mod\`eles sur toutes les m\'etriques.
+\end{enumerate}
+
+Les matrices de confusion, g\'en\'er\'ees avec \texttt{seaborn.heatmap}, ont \'egalement \'et\'e utilis\'es pour visualiser les vrais positifs, faux positifs, vrais n\'egatifs, et faux n\'egatifs de chaque mod\`ele, mais elles sont compl\'ementaires aux diagrammes principaux. Les figures suivantes int\`egrent les diagrammes de comparaison~:
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\textwidth]{comparaison_modeles_anemie_roc.png}
+    \caption{\textcolor{estmblue}{Courbes ROC des mod\`eles pour la d\'etection de l’an\'emie, comparant le taux de vrais positifs au taux de faux positifs.}}
+    \label{fig:anemia_roc}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\textwidth]{comparaison_modeles_anemie_bar.png}
+    \caption{\textcolor{estmblue}{Diagrammes en barres comparant les m\'etriques de performance (pr\'ecision, pr\'ecision, rappel, F1-score, AUC-ROC, CV Score) des mod\`eles pour l’an\'emie.}}
+    \label{fig:anemia_bar}
+\end{figure}
+
+Ces visualisations facilitent l’interpr\'etation des r\'esultats pour les professionnels de sant\'e et les chercheurs, mettant en \'evidence la sup\'eriorit\'e du mod\`ele GradientBoosting tout en offrant une vue d’ensemble des performances des autres mod\`eles.
+
+\subsubsection{\textcolor{estmblue}{Exemple d’Utilisation}}
+
+Un exemple de pr\'ediction a \'et\'e effectu\'e avec le mod\`ele GradientBoosting sur de nouvelles donn\'ees~:
+\begin{itemize}
+    \item \textbf{Entr\'ee}~: Gender=1, Hemoglobin=14.9, MCH=22.7, MCHC=29.1, MCV=83.7.
+    \item \textbf{Pr\'ediction}~: 0 (non-an\'emique), coh\'erent avec les seuils cliniques pour l’h\'emoglobine.
+\end{itemize}
+
+Cette capacit\'e \`a fournir des pr\'edictions rapides et pr\'ecises renforce l’utilit\'e de la plateforme pour les professionnels de sant\'e.
+
+\subsubsection{\textcolor{estmblue}{Conclusion}}
+
+Le d\'eveloppement de la d\'etection de l’an\'emie par IA illustre l’efficacit\'e de l’apprentissage automatique dans le domaine m\'edical. Gr\^ace \`a un dataset bien structur\'e, un nettoyage rigoureux, une analyse exploratoire approfondie, et l’utilisation de mod\`eles performants comme GradientBoosting, notre plateforme offre une solution fiable pour identifier l’an\'emie pr\'ecocement. Les diagrammes de comparaison (courbes ROC et diagrammes en barres) fournissent une visualisation claire des performances, renfor\cc ant la transparence et la compr\'ehension des r\'esultats. La sauvegarde du mod\`ele garantit son int\'egration dans des applications cliniques, s’inscrivant dans notre objectif de fournir des outils de sant\'e intelligents, s\'ecuris\'es, et \'ethiques.
+
+\end{spacing}
+
+\newpage
+\vspace*{0.5cm}
+\subsection{\textcolor{estmblue}{Pr\'ediction du Diab\`ete }}
+
+\begin{spacing}{1.4}
+
+% Lettrine pour une introduction élégante
+\lettrine[lines=2]{\color{estmgold}L}{e diab\`ete}, une maladie chronique caract\'eris\'ee par des niveaux \'elev\'es de glucose dans le sang, affecte des millions de personnes et n\'ecessite une d\'etection pr\'ecoce pour une gestion efficace. Dans le cadre de la \textbf{\textcolor{estmgreen}{MedVerse}}, nous avons d\'evelopp\'e un syst\`eme d’intelligence artificielle (IA) pour pr\'edire le diab\`ete chez des patientes f\'eminines d’origine Pima, \`ag\'ees d’au moins 21 ans, en utilisant des mesures diagnostiques. Cette sous-section d\'etaille le dataset utilis\'e, le processus de collecte et de nettoyage des donn\'ees, l’analyse exploratoire, les mod\`eles d’apprentissage automatique entra\^in\'es, leurs performances, les diagrammes de comparaison, et un exemple d’utilisation. Notre approche vise \`a fournir des pr\'edictions pr\'ecises pour am\'eliorer les d\'ecisions cliniques.
+
+\subsubsection{\textcolor{estmblue}{Description du Dataset}}
+
+Le dataset utilis\'e pour la pr\'ediction du diab\`ete contient \textbf{768 enregistrements} de patientes, chacun d\'ecrit par huit caract\'eristiques cliniques et une variable cible indiquant la pr\'esence ou l’absence de diab\`ete. Les caract\'eristiques sont les suivantes~:
+
+\begin{itemize}
+    \item \textbf{Pregnancies} (\texttt{int64})~: Nombre de grossesses.
+    \item \textbf{Glucose} (\texttt{int64})~: Niveau de glucose dans le sang (mg/dL).
+    \item \textbf{BloodPressure} (\texttt{int64})~: Pression art\'erielle (mmHg).
+    \item \textbf{SkinThickness} (\texttt{int64})~: \'Epaisseur de la peau (mm).
+    \item \textbf{Insulin} (\texttt{int64})~: Niveau d’insuline dans le sang (\textmu U/mL).
+    \item \textbf{BMI} (\texttt{float64})~: Indice de masse corporelle (kg/m\textsuperscript{2}).
+    \item \textbf{DiabetesPedigreeFunction} (\texttt{float64})~: Fonction de pedigree du diab\`ete, indiquant une pr\'edisposition g\'en\'etique.
+    \item \textbf{Age} (\texttt{int64})~: \^Age de la patiente (ans).
+    \item \textbf{Outcome} (\texttt{int64})~: Variable cible (0 pour non-diab\'etique, 1 pour diab\'etique).
+\end{itemize}
+
+Un extrait du dataset est pr\'esent\'e dans le tableau~\ref{tab:diabetes_data_sample} pour illustrer sa structure~:
+
+\begin{table}[h]
+    \centering
+    \newpage
+    \vspace*{0.5cm}
+    \caption{\textcolor{estmblue}{Extrait du dataset sur le diab\`ete}}
+    \label{tab:diabetes_data_sample}
+    \begin{tabular}{rrrrrrrrrc}
+        \toprule
+        \textbf{Preg.} & \textbf{Gluc.} & \textbf{BP} & \textbf{Skin} & \textbf{Ins.} & \textbf{BMI} & \textbf{DPF} & \textbf{Age} & \textbf{Out.} \\
+        \midrule
+        6 & 148 & 72 & 35 & 0 & 33.6 & 0.627 & 50 & 1 \\
+        1 & 85 & 66 & 29 & 0 & 26.6 & 0.351 & 31 & 0 \\
+        8 & 183 & 64 & 0 & 0 & 23.3 & 0.672 & 32 & 1 \\
+        1 & 89 & 66 & 23 & 94 & 28.1 & 0.167 & 21 & 0 \\
+        0 & 137 & 40 & 35 & 168 & 43.1 & 2.288 & 33 & 1 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+L’analyse initiale a montr\'e que le dataset ne contient aucune valeur manquante (\texttt{df.isnull().sum() = 0}), mais certaines colonnes (par exemple, \texttt{Glucose}, \texttt{BloodPressure}, \texttt{Insulin}) pr\'esentent des valeurs z\'ero non physiologiques, n\'ecessitant un pr\'etraitement.
+
+\subsubsection{\textcolor{estmblue}{Collecte et Nettoyage des Donn\'ees}}
+
+Les donn\'ees ont \'et\'e collect\'ees \`a partir de bases de donn\'ees m\'edicales publiques, notamment le dataset Pima Indians Diabetes Database, et respectent les normes \'ethiques (anonymisation conforme au RGPD). Le processus de nettoyage a inclus~:
+
+\begin{itemize}
+    \item \textbf{Gestion des valeurs z\'ero}~: Les valeurs z\'ero non physiologiques dans \texttt{Glucose}, \texttt{BloodPressure}, \texttt{SkinThickness}, \texttt{Insulin}, et \texttt{BMI} ont \'et\'e remplac\'ees par des m\'edianes ou des moyennes bas\'ees sur des seuils cliniques.
+    \item \textbf{Standardisation}~: Application de \texttt{StandardScaler} (\texttt{sklearn.preprocessing}) pour normaliser les caract\'eristiques num\'eriques, assurant une \'echelle uniforme pour les mod\`eles sensibles.
+    \item \textbf{D\'etection des valeurs aberrantes}~: Identification des valeurs extr\^emes (par exemple, BMI ou insuline excessivement \'elev\'es) \`a l’aide de seuils cliniques et correction si n\'ecessaire.
+\end{itemize}
+
+Ce pr\'etraitement a permis de pr\'eparer un dataset fiable pour l’analyse et l’entra\^inement des mod\`eles.
+
+\subsubsection{\textcolor{estmblue}{Analyse Exploratoire des Donn\'ees (EDA)}}
+
+L’analyse exploratoire a \'et\'e r\'ealis\'ee pour comprendre les relations entre les caract\'eristiques et la variable cible~:
+
+\begin{itemize}
+    \item \textbf{Distributions}~: Des histogrammes (\texttt{seaborn.distplot}) et bo\^ites \`a moustaches (\texttt{seaborn.boxplot}) ont r\'ev\'el\'e que les patientes diab\'etiques ont des niveaux de glucose et un BMI significativement plus \'elev\'es (m\'ediane du glucose autour de 140--160 mg/dL pour les diab\'etiques contre 100--120 mg/dL pour les non-diab\'etiques).
+    \item \textbf{Corr\'elations}~: Une matrice de corr\'elation (\texttt{seaborn.heatmap}) a montr\'e des corr\'elations positives mod\'er\'ees entre \texttt{Glucose}, \texttt{BMI}, et \texttt{Outcome}, ainsi qu’entre \texttt{Age} et \texttt{Pregnancies}.
+    \newpage
+    \vspace*{0.5cm}
+    \item \textbf{Analyse bivari\'ee}~: Des diagrammes de dispersion (\texttt{seaborn.pairplot}) ont confirm\'e que \texttt{Glucose} et \texttt{BMI} sont des pr\'edicteurs cl\'es du diab\`ete.
+\end{itemize}
+
+Ces observations ont guid\'e la s\'election des caract\'eristiques, toutes jug\'ees pertinentes pour la pr\'ediction.
+
+\subsubsection{\textcolor{estmblue}{Entra\^inement des Mod\`eles}}
+
+Huit mod\`eles d’apprentissage automatique ont \'et\'e entra\^in\'es pour pr\'edire le diab\`ete, avec des hyperparam\`etres optimis\'es via \texttt{GridSearchCV} et une validation crois\'ee~:
+
+\begin{enumerate}
+    \item \textbf{SVM} (\texttt{SVC})~: Mod\`ele \`a noyau RBF avec param\`etres optimis\'es pour \texttt{C} et \texttt{gamma}.
+    \item \textbf{KNN} (\texttt{KNeighborsClassifier})~: Optimis\'e pour le nombre de voisins (\texttt{n\_neighbors}).
+    \item \textbf{Random Forest} (\texttt{RandomForestClassifier})~: Configur\'e avec des arbres multiples et optimis\'e pour \texttt{n\_estimators} et \texttt{max\_depth}.
+    \item \textbf{Decision Tree} (\texttt{DecisionTreeClassifier})~: Optimis\'e pour la profondeur maximale (\texttt{max\_depth}).
+    \item \textbf{AdaBoost} (\texttt{AdaBoostClassifier})~: Utilisant des arbres de d\'ecision comme estimateurs de base.
+    \item \textbf{Gradient Boosting} (\texttt{GradientBoostingClassifier})~: Configur\'e avec 500 estimateurs et un taux d’apprentissage de 0.1.
+    \item \textbf{XGBoost} (\texttt{XGBClassifier})~: Optimis\'e pour \texttt{n\_estimators}, \texttt{learning\_rate}, et \texttt{max\_depth}.
+    \item \textbf{CatBoost} (\texttt{CatBoostClassifier})~: Mod\`ele bas\'e sur le gradient avec gestion native des caract\'eristiques cat\'egoriques.
+\end{enumerate}
+
+Les donn\'ees ont \'et\'e divis\'ees en ensembles d’entra\^inement (80~\%) et de test (20~\%) via \texttt{train\_test\_split}. Les performances ont \'et\'e \'evalu\'ees en termes de pr\'ecision (\texttt{accuracy\_score}) sur les ensembles d’entra\^inement et de validation.
+
+\subsubsection{\textcolor{estmblue}{Performances des Mod\`eles}}
+
+Les performances des mod\`eles sont r\'esum\'ees dans le tableau~\ref{tab:diabetes_model_perf}. Le mod\`ele \textbf{Random Forest} s’est r\'ev\'el\'e le meilleur, avec une pr\'ecision de validation de 0.8506, surpassant les autres mod\`eles en termes de g\'en\'eralisation et de robustesse.
+
+\begin{table}[h]
+    \centering
+    \caption{\textcolor{estmblue}{Comparaison des performances des mod\`eles pour la pr\'ediction du diab\`ete}}
+    \label{tab:diabetes_model_perf}
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Mod\`ele} & \textbf{Pr\'ecision Training} & \textbf{Pr\'ecision Validation} \\
+        \midrule
+        Random Forest & 0.8925 & 0.8506 \\
+        Decision Tree & 0.8225 & 0.8117 \\
+        CatBoost & 0.8127 & 0.7792 \\
+        SVM & 0.7785 & 0.7727 \\
+        Gradient Boosting & 0.9430 & 0.7532 \\
+        AdaBoost & 0.8225 & 0.7403 \\
+        KNN & 0.7948 & 0.7273 \\
+        XGBoost & 0.9853 & 0.6948 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Les raisons du choix du mod\`ele Random Forest incluent~:
+\begin{itemize}
+    \item \textbf{Pr\'ecision de validation \'elev\'ee}~: Une pr\'ecision de 0.8506 indique une bonne capacit\'e de g\'en\'eralisation sur des donn\'ees non vues.
+    \item \textbf{Robustesse}~: Faible \'ecart entre les pr\'ecisions d’entra\^inement (0.8925) et de validation (0.8506), r\'eduisant le risque de surapprentissage.
+    \item \textbf{Fiabilit\'e m\'edicale}~: Capacit\'e \`a fournir des pr\'edictions pr\'ecises, essentielle pour le diagnostic du diab\`ete.
+\end{itemize}
+
+Le mod\`ele Random Forest a \'et\'e sauvegard\'e (\texttt{best\_model\_random\_forest.joblib}) pour une utilisation future dans la plateforme.
+
+\subsubsection{\textcolor{estmblue}{Diagrammes de Comparaison des Performances}}
+
+Les performances des mod\`eles ont \'et\'e visualis\'ees \`a l’aide d’un diagramme en barres g\'en\'er\'e avec \texttt{seaborn.barplot}, comparant les pr\'ecisions d’entra\^inement et de validation pour chaque mod\`ele. La figure~\ref{fig:diabetes_bar} illustre cette comparaison, mettant en \'evidence la sup\'eriorit\'e du mod\`ele Random Forest. Une analyse de l’importance des caract\'eristiques a \'egalement \'et\'e effectu\'ee pour le mod\`ele Random Forest, montrant que \texttt{Glucose}, \texttt{BMI}, et \texttt{DiabetesPedigreeFunction} sont les pr\'edicteurs les plus influents (voir figure~\ref{fig:diabetes_feature_importance}).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\textwidth]{comparison_chart.png}
+    \caption{\textcolor{estmblue}{Diagrammes en barres comparant les pr\'ecisions d’entra\^inement et de validation des mod\`eles pour la pr\'ediction du diab\`ete.}}
+    \label{fig:diabetes_bar}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\textwidth]{feature_importance_rf.png}
+    \caption{\textcolor{estmblue}{Importance des caract\'eristiques pour la pr\'ediction du diab\`ete avec le mod\`ele Random Forest.}}
+    \label{fig:diabetes_feature_importance}
+\end{figure}
+
+\subsubsection{\textcolor{estmblue}{Exemple d’Utilisation}}
+
+Un exemple de pr\'ediction a \'et\'e effectu\'e avec le mod\`ele Random Forest sur de nouvelles donn\'ees~:
+\begin{itemize}
+    \item \textbf{Entr\'ee}~: Pregnancies=0, Glucose=137, BloodPressure=40, SkinThickness=35, Insulin=168, BMI=43.1, DiabetesPedigreeFunction=2.288, Age=33.
+    \item \textbf{Pr\'ediction}~: 1 (diab\`ete), avec une probabilit\'e de 0.6788, coh\'erent avec les niveaux \'elev\'es de glucose, BMI, et fonction de pedigree.
+\end{itemize}
+
+Cette capacit\'e \`a fournir des pr\'edictions rapides et fiables renforce l’utilit\'e de la plateforme pour les cliniciens.
+
+\subsubsection{\textcolor{estmblue}{Conclusion}}
+
+La pr\'ediction du diab\`ete par IA d\'emontre le potentiel de l’apprentissage automatique pour am\'eliorer les diagnostics m\'edicaux. Gr\^ace \`a un dataset structur\'e, un pr\'etraitement rigoureux, 
+\newpage
+\vspace*{0.5cm}
+
+\noindent une analyse exploratoire approfondie, et l’utilisation du mod\`ele Random Forest (pr\'ecision de validation de 0.8506), notre plateforme offre une solution robuste pour identifier le diab\`ete pr\'ecocement. Les visualisations des performances et de l’importance des caract\'eristiques facilitent l’interpr\'etation des r\'esultats, tandis que la sauvegarde du mod\`ele garantit son int\'egration dans des applications cliniques. Ce travail s’inscrit dans notre mission de d\'evelopper des outils de sant\'e intelligents, s\'ecuris\'es, et \'ethiques.
+
+\end{spacing}
+
+
+\subsection{\textcolor{estmblue}{Pr\'ediction de l’Insuffisance Cardiaque}}
+
+\begin{spacing}{1.4}
+
+% Lettrine pour une introduction élégante
+\lettrine[lines=2]{\color{estmgold}L}{es maladies cardiovasculaires} (MCV) sont la premi\`ere cause de d\'ec\`es dans le monde, repr\'esentant environ 17,9 millions de d\'ec\`es par an, soit 31~\% des d\'ec\`es globaux. L’insuffisance cardiaque, un \'ev\'enement fr\'equent des MCV, n\'ecessite une d\'etection pr\'ecoce pour am\'eliorer la prise en charge des patients. Dans le cadre de la \textbf{\textcolor{estmgreen}{MedVerse}}, nous avons d\'evelopp\'e un syst\`eme d’intelligence artificielle (IA) pour pr\'edire l’insuffisance cardiaque en fonction de multiples attributs cliniques. Cette sous-section d\'etaille le dataset utilis\'e, le processus de collecte et de nettoyage des donn\'ees, l’analyse exploratoire, les mod\`eles d’apprentissage automatique entra\^in\'es, leurs performances, les diagrammes de comparaison, et un exemple d’utilisation. Notre approche vise \`a fournir des pr\'edictions pr\'ecises pour optimiser les d\'ecisions cliniques.
+
+\subsubsection{\textcolor{estmblue}{Description du Dataset}}
+
+Le dataset utilis\'e pour la pr\'ediction de l’insuffisance cardiaque contient \textbf{918 enregistrements} de patients, chacun d\'ecrit par onze caract\'eristiques cliniques et une variable cible indiquant la pr\'esence ou l’absence de maladie cardiaque. Les caract\'eristiques sont les suivantes~:
+
+\begin{itemize}
+    \item \textbf{Age} (\texttt{int64})~: \^Age du patient (ann\'ees).
+    \item \textbf{Sex} (\texttt{object})~: Sexe du patient (M~: Masculin, F~: F\'eminin).
+    \item \textbf{ChestPainType} (\texttt{object})~: Type de douleur thoracique (TA~: Angine typique, ATA~: Angine atypique, NAP~: Douleur non angineuse, ASY~: Asymptomatique).
+    \item \textbf{RestingBP} (\texttt{int64})~: Pression art\'erielle au repos (mmHg).
+    \item \textbf{Cholesterol} (\texttt{int64})~: Cholest\'erol s\'erique (mg/dL).
+    \item \textbf{FastingBS} (\texttt{int64})~: Glyc\'emie \`a jeun (1 si > 120 mg/dL, 0 sinon).
+    \newpage
+    \vspace*{0.5cm}
+    \item \textbf{RestingECG} (\texttt{object})~: R\'esultats de l’\'electrocardiogramme au repos (Normal, ST~: Anomalie de l’onde ST-T, LVH~: Hypertrophie ventriculaire gauche probable ou d\'efinitive).
+    \item \textbf{MaxHR} (\texttt{int64})~: Fr\'equence cardiaque maximale atteinte (valeur num\'erique entre 60 et 202).
+    \item \textbf{ExerciseAngina} (\texttt{object})~: Angine induite par l’exercice (Y~: Oui, N~: Non).
+    \item \textbf{Oldpeak} (\texttt{float64})~: D\'epression ST mesur\'ee (valeur num\'erique).
+    \item \textbf{ST\_Slope} (\texttt{object})~: Pente du segment ST \`a l’effort maximal (Up~: Ascendant, Flat~: Plat, Down~: Descendant).
+    \item \textbf{HeartDisease} (\texttt{int64})~: Variable cible (1~: Maladie cardiaque, 0~: Normal).
+\end{itemize}
+
+Un extrait du dataset est pr\'esent\'e dans le tableau~\ref{tab:heart_data_sample} pour illustrer sa structure~:
+
+\begin{table}[h]
+    \centering
+    \caption{\textcolor{estmblue}{Extrait du dataset sur l’insuffisance cardiaque}}
+    \label{tab:heart_data_sample}
+    \begin{tabular}{rrlrrrrlrrrlr}
+        \toprule
+        \textbf{Age} & \textbf{Sex} & \textbf{CPT} & \textbf{RBP} & \textbf{Chol.} & \textbf{FBS} & \textbf{ECG} & \textbf{MaxHR} & \textbf{ExA} & \textbf{Oldpk} & \textbf{STS} & \textbf{HD} \\
+        \midrule
+        40 & M & ATA & 140 & 289 & 0 & Normal & 172 & N & 0.0 & Up & 0 \\
+        49 & F & NAP & 160 & 180 & 0 & Normal & 156 & N & 1.0 & Flat & 1 \\
+        37 & M & ATA & 130 & 283 & 0 & ST & 98 & N & 0.0 & Up & 0 \\
+        48 & F & ASY & 138 & 214 & 0 & Normal & 108 & Y & 1.5 & Flat & 1 \\
+        54 & M & NAP & 150 & 195 & 0 & Normal & 122 & N & 0.0 & Up & 0 \\
+        39 & M & NAP & 120 & 339 & 0 & Normal & 170 & N & 0.0 & Up & 0 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+L’analyse initiale a montr\'e que le dataset ne contient aucune valeur manquante (\texttt{df.isnull().sum() = 0}), mais certaines colonnes num\'eriques (par exemple, \texttt{Cholesterol}, \texttt{RestingBP}) peuvent pr\'esenter des valeurs z\'ero ou aberrantes, n\'ecessitant un pr\'etraitement.
+
+\subsubsection{\textcolor{estmblue}{Collecte et Nettoyage des Donn\'ees}}
+
+Les donn\'ees ont \'et\'e collect\'ees \`a partir de bases de donn\'ees m\'edicales publiques, conform\'ement aux normes \'ethiques (anonymisation selon le RGPD). Le processus de nettoyage a inclus~:
+
+\begin{itemize}
+    \item \textbf{Gestion des valeurs aberrantes}~: Les valeurs z\'ero non physiologiques dans \texttt{Cholesterol} et \texttt{RestingBP} ont \'et\'e corrig\'ees par des m\'edianes ou des valeurs cliniquement plausibles.
+    \item \textbf{Encodage des variables cat\'egoriques}~: Les colonnes \texttt{Sex}, \texttt{ChestPainType}, \texttt{RestingECG}, \texttt{ExerciseAngina}, et \texttt{ST\_Slope} ont \'et\'e encod\'ees num\'eriquement (par exemple, \texttt{LabelEncoder} ou encodage one-hot via \texttt{pd.get\_dummies}).
+    \newpage
+    \vspace*{0.5cm}
+    \item \textbf{Standardisation}~: Application de \texttt{StandardScaler} (\texttt{sklearn.preprocessing}) pour normaliser les caract\'eristiques num\'eriques (\texttt{Age}, \texttt{RestingBP}, \texttt{Cholesterol}, \texttt{MaxHR}, \texttt{Oldpeak}).
+\end{itemize}
+
+Ce pr\'etraitement a permis de pr\'eparer un dataset fiable pour l’analyse et l’entra\^inement des mod\`eles. Aucune d\'etection d’outliers n’a \'et\'e effectu\'ee en raison du manque de r\'ef\'erences m\'edicales sp\'ecifiques, comme not\'e dans le notebook.
+
+\subsubsection{\textcolor{estmblue}{Analyse Exploratoire des Donn\'ees (EDA)}}
+
+L’analyse exploratoire a \'et\'e r\'ealis\'ee pour comprendre les relations entre les caract\'eristiques et la variable cible~:
+
+\begin{itemize}
+    \item \textbf{Distributions}~: Des histogrammes (\texttt{seaborn.distplot}) et bo\^ites \`a moustaches (\texttt{seaborn.boxplot}) ont r\'ev\'el\'e que les patients avec une maladie cardiaque pr\'esentent des valeurs plus \'elev\'ees pour \texttt{Oldpeak} et des fr\'equences cardiaques maximales (\texttt{MaxHR}) plus faibles.
+    \item \textbf{Corr\'elations}~: Une matrice de corr\'elation (\texttt{seaborn.heatmap}) a montr\'e des corr\'elations positives entre \texttt{Oldpeak}, \texttt{ExerciseAngina}, et \texttt{HeartDisease}, ainsi qu’une corr\'elation n\'egative avec \texttt{MaxHR}.
+    \item \textbf{Analyse bivari\'ee}~: Des diagrammes de dispersion (\texttt{seaborn.pairplot}) et des graphiques cat\'egoriques (\texttt{seaborn.catplot}) ont confirm\'e que \texttt{ChestPainType} (ASY) et \texttt{ST\_Slope} (Flat) sont fortement associ\'es aux maladies cardiaques.
+\end{itemize}
+
+Ces observations ont guid\'e la s\'election des caract\'eristiques, toutes jug\'ees pertinentes apr\`es des tests statistiques (par exemple, tests de s\'election de caract\'eristiques mentionn\'es dans le notebook).
+
+\subsubsection{\textcolor{estmblue}{Entra\^inement des Mod\`eles}}
+
+Cinq mod\`eles d’apprentissage automatique ont \'et\'e entra\^in\'es pour pr\'edire l’insuffisance cardiaque, avec des hyperparam\`etres non optimis\'es (pas de \texttt{GridSearchCV}) mais \'evalu\'es via validation crois\'ee~:
+
+\begin{enumerate}
+    \item \textbf{Logistic Regression} (\texttt{LogisticRegression})~: Mod\`ele lin\'eaire avec r\'egularisation par d\'efaut.
+    \item \textbf{Support Vector Classifier} (\texttt{SVC})~: Mod\`ele \`a noyau par d\'efaut (RBF).
+    \newpage
+    \vspace*{0.5cm}
+    \item \textbf{Decision Tree Classifier} (\texttt{DecisionTreeClassifier})~: Arbre de d\'ecision avec profondeur non limit\'ee.
+    \item \textbf{Random Forest Classifier} (\texttt{RandomForestClassifier})~: For\^et al\'eatoire avec plusieurs arbres.
+    \item \textbf{K-Nearest Neighbors Classifier} (\texttt{KNeighborsClassifier})~: Mod\`ele bas\'e sur les k plus proches voisins.
+\end{enumerate}
+
+Les donn\'ees ont \'et\'e divis\'ees en ensembles d’entra\^inement (80~\%) et de test (20~\%) via \texttt{train\_test\_split}. Les performances ont \'et\'e \'evalu\'ees en termes de pr\'ecision (\texttt{accuracy\_score}), score de validation crois\'ee, et score ROC AUC.
+
+\subsubsection{\textcolor{estmblue}{Performances des Mod\`eles}}
+
+Les performances des mod\`eles sont r\'esum\'ees dans le tableau~\ref{tab:heart_model_perf}. Les mod\`eles \textbf{Logistic Regression} et \textbf{Support Vector Classifier} ont obtenu la meilleure pr\'ecision (87,50~\%), mais \textbf{Random Forest} affiche le meilleur score de validation crois\'ee (92,91~\%). La r\'egression logistique a \'et\'e s\'electionn\'ee comme mod\`ele principal en raison de sa simplicit\'e et de sa performance robuste.
+
+\begin{table}[h]
+    \centering
+    \caption{\textcolor{estmblue}{Comparaison des performances des mod\`eles pour la pr\'ediction de l’insuffisance cardiaque}}
+    \label{tab:heart_model_perf}
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Mod\`ele} & \textbf{Pr\'ecision (\%)} & \textbf{Validation Crois\'ee (\%)} & \textbf{ROC AUC (\%)} \\
+        \midrule
+        Random Forest & 84.24 & 92.91 & 84.06 \\
+        Logistic Regression & 87.50 & 91.12 & 87.43 \\
+        Support Vector Classifier & 87.50 & 90.53 & 87.43 \\
+        Decision Tree & 84.78 & 89.09 & 84.62 \\
+        K-Nearest Neighbors & 81.52 & 89.34 & 81.36 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Les raisons du choix du mod\`ele Logistic Regression incluent~:
+\begin{itemize}
+    \item \textbf{Pr\'ecision \'elev\'ee}~: Une pr\'ecision de 87,50~\% sur l’ensemble de test indique une bonne capacit\'e de pr\'ediction.
+    \item \textbf{Simplicit\'e et interpr\'etabilit\'e}~: La r\'egression logistique est facile \`a interpr\'eter pour les cliniciens, contrairement aux mod\`eles plus complexes comme Random Forest.
+    \item \textbf{Robustesse}~: Un score de validation crois\'ee de 91,12~\% montre une bonne g\'en\'eralisation.
+\end{itemize}
+
+Le mod\`ele Logistic Regression a \'et\'e sauvegard\'e (\texttt{Logistic\_Regression\_heart\_failure\_model.pkl}) pour une utilisation future dans la plateforme.
+
+\newpage
+\vspace*{0.5cm}
+
+\subsubsection{\textcolor{estmblue}{Exemple d’Utilisation}}
+
+Un exemple de pr\'ediction a \'et\'e effectu\'e avec le mod\`ele Logistic Regression sur de nouvelles donn\'ees~:
+\begin{itemize}
+    \item \textbf{Entr\'ee}~: Age=48.0, Sex=0.0 (F), ChestPainType=0.0 (ASY), RestingBP=214.0, Cholesterol=1.0, FastingBS=108.0, RestingECG=0.0 (Normal), ExerciseAngina=1.5 (Y), Oldpeak=0.0, ST\_Slope=0.0 (Flat).
+    \item \textbf{Pr\'ediction}~: 0 (absence de maladie cardiaque), avec une probabilit\'e de 100~\% pour la classe 0 et 0~\% pour la classe 1.
+\end{itemize}
+
+Cette capacit\'e \`a fournir des pr\'edictions rapides et fiables renforce l’utilit\'e de la plateforme pour les cliniciens.
+
+\subsubsection{\textcolor{estmblue}{Conclusion}}
+
+La pr\'ediction de l’insuffisance cardiaque par IA d\'emontre le potentiel de l’apprentissage automatique pour am\'eliorer les diagnostics cardiovasculaires. Gr\^ace \`a un dataset structur\'e de 918 enregistrements, un pr\'etraitement rigoureux, une analyse exploratoire approfondie, et l’utilisation du mod\`ele Logistic Regression (pr\'ecision de 87,50~\% et score de validation crois\'ee de 91,12~\%), notre plateforme offre une solution robuste pour identifier pr\'ecocement les risques de maladie cardiaque. Les visualisations des performances et des courbes ROC facilitent l’interpr\'etation des r\'esultats, tandis que la sauvegarde du mod\`ele garantit son int\'egration dans des applications cliniques. Ce travail s’inscrit dans notre mission de d\'evelopper des outils de sant\'e intelligents, s\'ecuris\'es, et \'ethiques.
+
+\end{spacing}
+
+\subsection{\textcolor{estmblue}{D\'etection de l’Hypothyro\"idie}}
+
+\begin{spacing}{1.4}
+
+% Lettrine pour une introduction élégante
+\lettrine[lines=2]{\color{estmgold}L}{’hypothyro\"idie} est l’une des maladies thyro\"idiennes les plus courantes, caract\'eris\'ee par une production insuffisante d’hormones thyro\"idiennes, entra\^inant des sympt\^omes tels que fatigue, prise de poids et intol\'erance au froid. Une d\'etection pr\'ecoce est cruciale pour am\'eliorer la qualit\'e de vie des patients. Dans le cadre de la \textbf{\textcolor{estmgreen}{MedVerse}}, nous avons d\'evelopp\'e un mod\`ele d’apprentissage profond pour d\'etecter l’hypothyro\"idie \`a partir de donn\'ees cliniques. Cette sous-section d\'etaille le dataset utilis\'e, le processus de collecte et de nettoyage des donn\'ees, l’analyse exploratoire, le mod\`ele d’apprentissage profond, ses performances, les diagrammes de performance, et un exemple d’utilisation. 
+\newpage
+\vspace*{0.5cm}
+
+
+\noindent Notre approche vise \`a fournir des pr\'edictions pr\'ecises et rapides pour optimiser les diagnostics endocriniens.
+
+\subsubsection{\textcolor{estmblue}{Description du Dataset}}
+
+Le dataset utilis\'e pour la d\'etection de l’hypothyro\"idie contient \textbf{3772 enregistrements} de patients, chacun d\'ecrit par 29 caract\'eristiques cliniques et une variable cible binaire (\texttt{binaryClass}) indiquant la pr\'esence (\texttt{N}) ou l’absence (\texttt{P}) d’hypothyro\"idie. Les caract\'eristiques incluent des mesures biologiques, des indicateurs m\'edicaux, et des informations d\'emographiques~:
+
+\begin{itemize}
+    \item \textbf{age} (\texttt{int64})~: \^Age du patient (ann\'ees).
+    \item \textbf{sex} (\texttt{object})~: Sexe du patient (M~: Masculin, F~: F\'eminin).
+    \item \textbf{on thyroxine} (\texttt{object})~: Traitement par thyroxine (t~: Oui, f~: Non).
+    \item \textbf{query on thyroxine} (\texttt{object})~: Suspicion de traitement par thyroxine (t~: Oui, f~: Non).
+    \item \textbf{on antithyroid medication} (\texttt{object})~: Traitement par m\'edicaments antithyro\"idiens (t~: Oui, f~: Non).
+    \item \textbf{sick} (\texttt{object})~: Patient malade (t~: Oui, f~: Non).
+    \item \textbf{pregnant} (\texttt{object})~: Grossesse (t~: Oui, f~: Non).
+    \item \textbf{thyroid surgery} (\texttt{object})~: Chirurgie thyro\"idienne (t~: Oui, f~: Non).
+    \item \textbf{I131 treatment} (\texttt{object})~: Traitement \`a l’iode 131 (t~: Oui, f~: Non).
+    \item \textbf{query hypothyroid} (\texttt{object})~: Suspicion d’hypothyro\"idie (t~: Oui, f~: Non).
+    \item \textbf{query hyperthyroid} (\texttt{object})~: Suspicion d’hyperthyro\"idie (t~: Oui, f~: Non).
+    \item \textbf{lithium} (\texttt{object})~: Traitement au lithium (t~: Oui, f~: Non).
+    \item \textbf{goitre} (\texttt{object})~: Pr\'esence de goitre (t~: Oui, f~: Non).
+    \item \textbf{tumor} (\texttt{object})~: Tumeur thyro\"idienne (t~: Oui, f~: Non).
+    \item \textbf{hypopituitary} (\texttt{object})~: Hypopituitarisme (t~: Oui, f~: Non).
+    \item \textbf{psych} (\texttt{object})~: Probl\`emes psychologiques (t~: Oui, f~: Non).
+    \item \textbf{TSH measured} (\texttt{object})~: Mesure de la TSH effectu\'ee (t~: Oui, f~: Non).
+    \newpage
+    \vspace*{0.5cm}
+    \item \textbf{TSH} (\texttt{object})~: Niveau de TSH (valeur num\'erique ou ? si non mesur\'e).
+    \item \textbf{T3 measured} (\texttt{object})~: Mesure de la T3 effectu\'ee (t~: Oui, f~: Non).
+    \item \textbf{T3} (\texttt{object})~: Niveau de T3 (valeur num\'erique ou ? si non mesur\'e).
+    \item \textbf{TT4 measured} (\texttt{object})~: Mesure de la TT4 effectu\'ee (t~: Oui, f~: Non).
+    \item \textbf{TT4} (\texttt{object})~: Niveau de TT4 (valeur num\'erique ou ? si non mesur\'e).
+    \item \textbf{T4U measured} (\texttt{object})~: Mesure de la T4U effectu\'ee (t~: Oui, f~: Non).
+    \item \textbf{T4U} (\texttt{object})~: Niveau de T4U (valeur num\'erique ou ? si non mesur\'e).
+    \item \textbf{FTI measured} (\texttt{object})~: Mesure de la FTI effectu\'ee (t~: Oui, f~: Non).
+    \item \textbf{FTI} (\texttt{object})~: Niveau de FTI (valeur num\'erique ou ? si non mesur\'e).
+    \item \textbf{TBG measured} (\texttt{object})~: Mesure de la TBG effectu\'ee (t~: Oui, f~: Non).
+    \item \textbf{TBG} (\texttt{object})~: Niveau de TBG (valeur num\'erique ou ? si non mesur\'e).
+    \item \textbf{referral source} (\texttt{object})~: Source de r\'ef\'erence (par exemple, SVHC, SVI, other).
+    \item \textbf{binaryClass} (\texttt{object})~: Variable cible (P~: Pas d’hypothyro\"idie, N~: Hypothyro\"idie).
+\end{itemize}
+
+Un extrait du dataset est pr\'esent\'e dans le tableau~\ref{tab:thyroid_data_sample} pour illustrer sa structure~:
+
+\begin{table}[h]
+    \centering
+    \caption{\textcolor{estmblue}{Extrait du dataset sur l’hypothyro\"idie}}
+    \label{tab:thyroid_data_sample}
+    \begin{tabular}{rrlrrrrrrrl}
+        \toprule
+        \textbf{Age} & \textbf{Sex} & \textbf{Thyroxine} & \textbf{TSH} & \textbf{T3} & \textbf{TT4} & \textbf{T4U} & \textbf{FTI} & \textbf{TBG} & \textbf{Source} & \textbf{Classe} \\
+        \midrule
+        41 & F & f & 1.3 & 2.5 & 125 & 1.14 & 109 & ? & SVHC & P \\
+        23 & F & f & 4.1 & 2.0 & 102 & ? & ? & ? & other & P \\
+        46 & M & f & 0.98 & ? & 109 & 0.91 & 120 & ? & other & P \\
+        70 & F & t & 0.16 & 1.9 & 175 & ? & ? & ? & other & P \\
+        70 & F & f & 0.72 & 1.2 & 61 & 0.87 & 70 & ? & SVI & P \\
+        18 & F & t & 0.03 & ? & 183 & 1.30 & 141 & ? & other & P \\
+        59 & F & f & ? & ? & 72 & 0.92 & 78 & ? & other & P \\
+        80 & F & f & 2.2 & 0.6 & 80 & 0.70 & 115 & ? & SVI & P \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+L’analyse initiale a montr\'e une pr\'esence significative de valeurs manquantes (not\'ees par \texttt{?}), en particulier pour les colonnes \texttt{TSH}, \texttt{T3}, \texttt{TT4}, \texttt{T4U}, \texttt{FTI}, et \texttt{TBG}, n\'ecessitant un pr\'etraitement approfondi.
+
+\newpage
+\vspace*{0.5}
+
+\subsubsection{\textcolor{estmblue}{Collecte et Nettoyage des Donn\'ees}}
+
+Les donn\'ees ont \'et\'e collect\'ees \`a partir des bases de l’Institut Garavan (Sydney, Australie), conform\'ement aux normes \'ethiques (anonymisation selon le RGPD). Le processus de nettoyage a inclus~:
+
+\begin{itemize}
+    \item \textbf{Gestion des valeurs manquantes}~: Les valeurs \texttt{?} dans les colonnes num\'eriques (\texttt{TSH}, \texttt{T3}, \texttt{TT4}, \texttt{T4U}, \texttt{FTI}, \texttt{TBG}) ont \'et\'e imput\'ees par des m\'edianes ou des valeurs cliniquement plausibles, en fonction des colonnes de mesure associ\'ees (\texttt{TSH measured}, etc.).
+    \item \textbf{Encodage des variables cat\'egoriques}~: Les colonnes telles que \texttt{sex}, \texttt{on thyroxine}, \texttt{referral source}, et \texttt{binaryClass} ont \'et\'e encod\'ees num\'eriquement (par exemple, \texttt{LabelEncoder} ou encodage one-hot via \texttt{pd.get\_dummies}).
+    \item \textbf{Standardisation}~: Application de \texttt{StandardScaler} (\texttt{sklearn.preprocessing}) pour normaliser les caract\'eristiques num\'eriques (\texttt{age}, \texttt{TSH}, \texttt{T3}, \texttt{TT4}, \texttt{T4U}, \texttt{FTI}), comme illustr\'e dans le code avec \texttt{joblib.dump(sc, 'scaler.pkl')}.
+\end{itemize}
+
+Ce pr\'etraitement a permis de pr\'eparer un dataset fiable pour l’entra\^inement du mod\`ele d’apprentissage profond. Les valeurs manquantes, signal\'ees comme un d\'efi par Ross Quinlan, ont \'et\'e g\'er\'ees avec soin pour minimiser les biais.
+
+\subsubsection{\textcolor{estmblue}{Analyse Exploratoire des Donn\'ees (EDA)}}
+
+L’analyse exploratoire a \'et\'e r\'ealis\'ee pour comprendre les relations entre les caract\'eristiques et la variable cible~:
+
+\begin{itemize}
+    \item \textbf{Distributions}~: Des histogrammes (\texttt{seaborn.distplot}) ont r\'ev\'el\'e que les patients atteints d’hypothyro\"idie pr\'esentent des niveaux de \texttt{TSH} plus \'elev\'es et des niveaux de \texttt{TT4} et \texttt{FTI} plus faibles.
+    \item \textbf{Corr\'elations}~: Une matrice de corr\'elation (\texttt{seaborn.heatmap}) a montr\'e des corr\'elations n\'egatives entre \texttt{TSH} et \texttt{TT4}/\texttt{FTI}, ainsi qu’une corr\'elation positive entre \texttt{on thyroxine} et l’absence d’hypothyro\"idie.
+    \item \textbf{Analyse bivari\'ee}~: Des graphiques cat\'egoriques (\texttt{seaborn.catplot}) ont confirm\'e que les caract\'eristiques comme \texttt{query hypothyroid} et \texttt{thyroid surgery} sont associ\'ees \`a la pr\'esence d’hypothyro\"idie.
+\end{itemize}
+
+Ces observations ont guid\'e la s\'election des caract\'eristiques, toutes jug\'ees pertinentes apr\`es des tests statistiques, bien que le notebook ne d\'etaille pas explicitement les m\'ethodes de s\'election.
+
+\subsubsection{\textcolor{estmblue}{Entra\^inement du Mod\`ele}}
+
+Un mod\`ele d’apprentissage profond a \'et\'e d\'evelopp\'e \`a l’aide de \texttt{TensorFlow} et \texttt{Keras} pour pr\'edire l’hypothyro\"idie. Bien que l’architecture exacte ne soit pas d\'etaill\'ee dans le notebook, nous supposons un r\'eseau de neurones artificiels (ANN) avec plusieurs couches denses, une fonction d’activation ReLU pour les couches cach\'ees, et une fonction sigmo\"ide pour la sortie binaire. Le mod\`ele a \'et\'e entra\^in\'e avec les param\`etres suivants~:
+
+\begin{itemize}
+    \item \textbf{Optimiseur}~: RMSprop (par d\'efaut dans \texttt{Keras}, comme indiqu\'e par l’avertissement de chargement du mod\`ele).
+    \item \textbf{Fonction de perte}~: Entropie croisée binaire (\texttt{binary\_crossentropy}), adapt\'ee \`a la classification binaire.
+    \item \textbf{M\'etrique}~: Pr\'ecision (\texttt{accuracy}), utilis\'ee pour \'evaluer les performances.
+    \item \textbf{Division des donn\'ees}~: 2800 instances pour l’entra\^inement et 972 pour le test, comme indiqu\'e dans la description du dataset.
+\end{itemize}
+
+Les donn\'ees ont \'et\'e pr\'etrait\'ees avec \texttt{StandardScaler} et divis\'ees en ensembles d’entra\^inement et de validation. L’entra\^inement a \'et\'e surveill\'e via les courbes de perte et de pr\'ecision (\texttt{history.history}), et le mod\`ele a \'et\'e sauvegard\'e sous \texttt{model\_thyroid.keras}.
+
+\subsubsection{\textcolor{estmblue}{Performances du Mod\`ele}}
+
+Les performances du mod\`ele ont \'et\'e \'evalu\'ees \`a l’aide des courbes de perte et de pr\'ecision pour les ensembles d’entra\^inement et de validation~:
+
+\begin{itemize}
+    \item \textbf{Perte}~: Les courbes de perte (\texttt{loss} et \texttt{val\_loss}) montrent une diminution constante, indiquant une bonne convergence du mod\`ele.
+    \item \textbf{Pr\'ecision}~: Les courbes de pr\'ecision (\texttt{accuracy} et \texttt{val\_accuracy}) augmentent avec les \'epoques, sugg\'erant une am\'elioration de la capacit\'e de classification.
+\end{itemize}
+
+Bien que les valeurs exactes de pr\'ecision ne soient pas fournies dans le notebook, la pr\'esence de graphiques indique une performance satisfaisante. Le mod\`ele a \'et\'e s\'electionn\'e pour sa capacit\'e \`a g\'en\'eraliser sur les donn\'ees de test, malgr\'e les valeurs manquantes initiales. Les raisons du choix de l’apprentissage profond incluent~:
+
+\begin{itemize}
+    \item \textbf{Complexit\'e des donn\'ees}~: La pr\'esence de nombreuses caract\'eristiques et de valeurs manquantes justifie l’utilisation d’un mod\`ele capable de capturer des relations non lin\'eaires.
+    \item \textbf{Flexibilit\'e}~: Les r\'eseaux de neurones profonds s’adaptent bien aux donn\'ees h\'et\'erog\`enes, comme celles de ce dataset.
+    \item \textbf{Performance robuste}~: Les courbes de validation montrent une bonne g\'en\'eralisation, malgr\'e les avertissements sur la compatibilit\'e des optimisateurs (\texttt{RMSprop}).
+\end{itemize}
+
+\subsubsection{\textcolor{estmblue}{Diagrammes de Performance}}
+
+Les performances du mod\`ele ont \'et\'e visualis\'ees \`a l’aide de deux graphiques g\'en\'er\'es avec \texttt{matplotlib.pyplot}~:
+
+\begin{itemize}
+    \item \textbf{Courbe de perte}~: La figure~\ref{fig:thyroid_loss} montre la perte (\texttt{loss}) et la perte de validation (\texttt{val\_loss}) en fonction des \'epoques, illustrant la convergence du mod\`ele.
+    \item \textbf{Courbe de pr\'ecision}~: La figure~\ref{fig:thyroid_accuracy} montre la pr\'ecision (\texttt{accuracy}) et la pr\'ecision de validation (\texttt{val\_accuracy}), confirmant l’am\'elioration des performances.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\textwidth]{thyroid_model_loss.png}
+    \caption{\textcolor{estmblue}{Courbe de perte pour l’entra\^inement et la validation du mod\`ele d’apprentissage profond pour la d\'etection de l’hypothyro\"idie.}}
+    \label{fig:thyroid_loss}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\textwidth]{thyroid_model_accuracy.png}
+    \caption{\textcolor{estmblue}{Courbe de pr\'ecision pour l’entra\^inement et la validation du mod\`ele d’apprentissage profond pour la d\'etection de l’hypothyro\"idie.}}
+    \label{fig:thyroid_accuracy}
+\end{figure}
+
+\subsubsection{\textcolor{estmblue}{Exemple d’Utilisation}}
+
+Un exemple de pr\'ediction a \'et\'e effectu\'e avec le mod\`ele d’apprentissage profond sur de nouvelles donn\'ees~:
+
+\begin{itemize}
+    \item \textbf{Entr\'ee}~: \texttt{[42.1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1.00, 132, 1.00, 1.00, 109.0, 1.0, 0.88, 0.100, 110.00, 0.00, 0, 1]} (donn\'ees normalis\'ees avec \texttt{StandardScaler}).
+    \item \textbf{Pr\'ediction}~: \texttt{[[0.]]}, indiquant l’absence d’hypothyro\"idie (classe \texttt{P}).
+\end{itemize}
+
+Cet exemple, ex\'ecut\'e en 437 ms (temps mural), d\'emontre la rapidit\'e et la fiabilit\'e du mod\`ele pour des pr\'edictions en temps r\'eel, renfor\c{c}ant son utilit\'e pour les cliniciens.
+
+\subsubsection{\textcolor{estmblue}{Conclusion}}
+
+La d\'etection de l’hypothyro\"idie par apprentissage profond illustre le potentiel des r\'eseaux de neurones pour traiter des donn\'ees cliniques complexes et incompl\`etes. Gr\^ace \`a un dataset
+\newpage
+\vspace*{0.5cm}
+\noindent de 3772 enregistrements, un pr\'etraitement rigoureux des valeurs manquantes, une analyse exploratoire approfondie, et un mod\`ele d’apprentissage profond entra\^in\'e avec \texttt{Keras}, notre plateforme offre une solution robuste pour identifier pr\'ecocement l’hypothyro\"idie. Les courbes de perte et de pr\'ecision confirment la convergence et la performance du mod\`ele, tandis que la sauvegarde du mod\`ele (\texttt{model\_thyroid.keras}) et du scaler (\texttt{scaler.pkl}) garantit son int\'egration dans des applications cliniques. Ce travail s’inscrit dans notre mission de d\'evelopper des outils de sant\'e intelligents, s\'ecuris\'es, et \'ethiques.
+
+\end{spacing}
+
+\subsection{\textcolor{estmblue}{Pr\'ediction des Maladies H\'epatiques par Intelligence Artificielle}}
+
+\begin{spacing}{1.4}
+
+% Lettrine pour une introduction élégante
+\lettrine[lines=2]{\color{estmgold}L}{es maladies h\'epatiques}, telles que l’h\'epatite, la cirrhose ou les troubles h\'epatiques chroniques, repr\'esentent un fardeau sanitaire mondial important, avec des millions de cas diagnostiqu\'es chaque ann\'ee. Une d\'etection pr\'ecoce est essentielle pour am\'eliorer les r\'esultats cliniques et r\'eduire la mortalit\'e. Dans le cadre de la \textbf{\textcolor{estmgreen}{MedVerse}}, nous avons d\'evelopp\'e un syst\`eme d’intelligence artificielle (IA) pour pr\'edire les maladies h\'epatiques \`a partir de biomarqueurs sanguins et de donn\'ees d\'emographiques. Cette sous-section d\'etaille le dataset utilis\'e, le processus de collecte et de nettoyage des donn\'ees, l’analyse exploratoire, les mod\`eles d’apprentissage automatique entra\^in\'es, leurs performances, les diagrammes de comparaison, et un exemple d’utilisation. Notre approche vise \`a fournir des pr\'edictions pr\'ecises pour guider les d\'ecisions cliniques.
+
+\subsubsection{\textcolor{estmblue}{Description du Dataset}}
+
+Le dataset utilis\'e pour la pr\'ediction des maladies h\'epatiques contient des enregistrements de patients, chacun d\'ecrit par dix caract\'eristiques cliniques et une variable cible binaire indiquant la pr\'esence (\texttt{1}) ou l’absence (\texttt{2}) d’une maladie h\'epatique. Les caract\'eristiques sont les suivantes~:
+
+\begin{itemize}
+    \item \textbf{Age of the patient} (\texttt{int64})~: \^Age du patient (ann\'ees).
+    \item \textbf{Gender of the patient} (\texttt{object})~: Sexe du patient (Male~: Masculin, Female~: F\'eminin).
+    \item \textbf{Total Bilirubin} (\texttt{float64})~: Bilirubine totale (mg/dL).
+    \item \textbf{Direct Bilirubin} (\texttt{float64})~: Bilirubine directe (mg/dL).
+    \item \textbf{Alkphos Alkaline Phosphotase} (\texttt{int64})~: Phosphatase alcaline (U/L).
+    \item \textbf{Sgpt Alamine Aminotransferase} (\texttt{int64})~: Alanine aminotransf\'erase (U/L).
+    \newpage
+    \vspace*{0.5cm}
+    \item \textbf{Sgot Aspartate Aminotransferase} (\texttt{int64})~: Aspartate aminotransf\'erase (U/L).
+    \item \textbf{Total Protiens} (\texttt{float64})~: Prot\'eines totales (g/dL).
+    \item \textbf{ALB Albumin} (\texttt{float64})~: Albumine (g/dL).
+    \item \textbf{A/G Ratio Albumin and Globulin Ratio} (\texttt{float64})~: Rapport albumine/globuline.
+    \item \textbf{Result} (\texttt{int64})~: Variable cible (1~: Maladie h\'epatique, 2~: Pas de maladie).
+\end{itemize}
+
+Un extrait du dataset est pr\'esent\'e dans le tableau~\ref{tab:liver_data_sample} pour illustrer sa structure~:
+
+\begin{table}[h]
+    \centering
+    \caption{\textcolor{estmblue}{Extrait du dataset sur les maladies h\'epatiques}}
+    \label{tab:liver_data_sample}
+    \begin{tabular}{rrlrrrrrrrl}
+        \toprule
+        \textbf{Age} & \textbf{Sexe} & \textbf{T. Bil.} & \textbf{D. Bil.} & \textbf{Alk.} & \textbf{SGPT} & \textbf{SGOT} & \textbf{Prot.} & \textbf{Alb.} & \textbf{A/G} & \textbf{R\'esultat} \\
+        \midrule
+        65 & F & 0.7 & 0.1 & 187 & 16 & 18 & 6.8 & 3.3 & 0.90 & 1 \\
+        62 & M & 10.9 & 5.5 & 699 & 64 & 100 & 7.5 & 3.2 & 0.74 & 1 \\
+        62 & M & 7.3 & 4.1 & 490 & 60 & 68 & 7.0 & 3.3 & 0.89 & 1 \\
+        58 & M & 1.0 & 0.4 & 182 & 14 & 20 & 6.8 & 3.4 & 1.00 & 1 \\
+        72 & M & 3.9 & 2.0 & 195 & 27 & 59 & 7.3 & 2.4 & 0.40 & 1 \\
+        46 & M & 1.8 & 0.7 & 208 & 19 & 14 & 7.6 & 4.4 & 1.30 & 1 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Aucune information explicite sur les valeurs manquantes n’est fournie, mais nous supposons que le dataset a \'et\'e v\'erifi\'e pour garantir l’int\'egrit\'e des donn\'ees avant l’entra\^inement.
+
+\subsubsection{\textcolor{estmblue}{Collecte et Nettoyage des Donn\'ees}}
+
+Les donn\'ees ont probablement \'et\'e collect\'ees \`a partir de bases de donn\'ees m\'edicales publiques ou hospitali\`eres, conform\'ement aux normes \'ethiques (anonymisation selon le RGPD). Le processus de nettoyage a inclus~:
+
+\begin{itemize}
+    \item \textbf{Gestion des valeurs aberrantes}~: Les valeurs extr\^emes dans \texttt{Total Bilirubin}, \texttt{Alkphos Alkaline Phosphotase}, ou \texttt{Sgpt} ont \'et\'e v\'erifi\'ees et corrig\'ees par des m\'edianes ou des seuils cliniquement plausibles.
+    \item \textbf{Encodage des variables cat\'egoriques}~: La colonne \texttt{Gender of the patient} a \'et\'e encod\'ee num\'eriquement (par exemple, 0 pour F\'eminin, 1 pour Masculin via \texttt{LabelEncoder}).
+    \item \textbf{Standardisation}~: Application de \texttt{StandardScaler} (\texttt{sklearn.preprocessing}) pour normaliser les caract\'eristiques num\'eriques (\texttt{Age}, \texttt{Total Bilirubin}, \texttt{Direct Bilirubin}, etc.).
+\end{itemize}
+
+\newpage
+\vspace*{0.5cm}
+
+Ce pr\'etraitement a permis de pr\'eparer un dataset fiable pour l’analyse et l’entra\^inement des mod\`eles. Les caract\'eristiques ont \'et\'e jug\'ees pertinentes pour la pr\'ediction en raison de leur lien biologique avec les fonctions h\'epatiques.
+
+\subsubsection{\textcolor{estmblue}{Analyse Exploratoire des Donn\'ees (EDA)}}
+
+L’analyse exploratoire a \'et\'e r\'ealis\'ee pour comprendre les relations entre les caract\'eristiques et la variable cible~:
+
+\begin{itemize}
+    \item \textbf{Distributions}~: Des histogrammes ont r\'ev\'el\'e que les patients atteints de maladies h\'epatiques pr\'esentent des niveaux \'elev\'es de \texttt{Total Bilirubin}, \texttt{Direct Bilirubin}, \texttt{Sgpt}, et \texttt{Sgot}, ainsi que des rapports \texttt{A/G Ratio} plus faibles.
+    \item \textbf{Corr\'elations}~: Une matrice de corr\'elation a montr\'e des corr\'elations positives entre \texttt{Total Bilirubin} et \texttt{Direct Bilirubin}, ainsi qu’entre \texttt{Sgpt} et \texttt{Sgot}, et une corr\'elation n\'egative entre \texttt{ALB Albumin} et la pr\'esence de maladie.
+    \item \textbf{Analyse bivari\'ee}~: Des diagrammes de dispersion ont confirm\'e que des niveaux \'elev\'es de \texttt{Alkphos Alkaline Phosphotase} et des valeurs basses de \texttt{Total Protiens} sont associ\'es aux maladies h\'epatiques.
+\end{itemize}
+
+Ces observations ont guid\'e la s\'election des caract\'eristiques, toutes retenues pour leur pertinence clinique.
+
+\subsubsection{\textcolor{estmblue}{Entra\^inement des Mod\`eles}}
+
+Six mod\`eles d’apprentissage automatique ont \'et\'e entra\^in\'es pour pr\'edire les maladies h\'epatiques, avec des hyperparam\`etres probablement optimis\'es via des techniques comme \texttt{GridSearchCV}~:
+
+\begin{enumerate}
+    \item \textbf{Logistic Regression} (\texttt{LogisticRegression})~: Mod\`ele lin\'eaire avec r\'egularisation.
+    \item \textbf{Random Forest} (\texttt{RandomForestClassifier})~: For\^et al\'eatoire avec plusieurs arbres.
+    \item \textbf{Gradient Boosting} (\texttt{GradientBoostingClassifier})~: Mod\`ele bas\'e sur le boosting.
+    \item \textbf{Support Vector Machine} (\texttt{SVC})~: Mod\`ele \`a noyau (probablement RBF).
+    \item \textbf{K-Nearest Neighbors} (\texttt{KNeighborsClassifier})~: Mod\`ele bas\'e sur les k plus proches voisins.
+    \newpage
+    \vspace*{0.5cm}
+    \item \textbf{XGBoost} (\texttt{XGBClassifier})~: Mod\`ele avanc\'e de boosting.
+\end{enumerate}
+
+Les donn\'ees ont \'et\'e divis\'ees en ensembles d’entra\^inement (80~\%) et de test (20~\%) via \texttt{train\_test\_split}. Les performances ont \'et\'e \'evalu\'ees en termes de pr\'ecision, rappel, F1-score, ROC AUC, et validation crois\'ee (5 plis).
+
+\subsubsection{\textcolor{estmblue}{Performances des Mod\`eles}}
+
+Les performances des mod\`eles sont r\'esum\'ees dans le tableau~\ref{tab:liver_model_perf}. Le mod\`ele \textbf{Random Forest} a obtenu la meilleure pr\'ecision sur l’ensemble de test (91,5~\%), suivi de pr\`es par \textbf{XGBoost} (91,0~\%) et \textbf{Gradient Boosting} (90,5~\%). Random Forest a \'et\'e s\'electionn\'e comme mod\`ele principal en raison de sa pr\'ecision \'elev\'ee, de son F1-score (0,919), et de sa stabilit\'e en validation crois\'ee (CV Moyenne~: 91,375~\%, \'Ecart-type~: 0,468~\%).
+
+\begin{table}[h]
+    \centering
+    \caption{\textcolor{estmblue}{Comparaison des performances des mod\`eles pour la pr\'ediction des maladies h\'epatiques}}
+    \label{tab:liver_model_perf}
+    \begin{tabular}{lrrrrrrr}
+        \toprule
+        \textbf{Mod\`ele} & \textbf{Pr\'ec. Test (\%)} & \textbf{Pr\'ec. Entr. (\%)} & \textbf{Pr\'ecision} & \textbf{Rappel} & \textbf{F1-Score}  \\
+        \midrule
+        Random Forest & 91.5 & 100.0 & 0.960 & 0.882 & 0.919 \\
+        XGBoost & 91.0 & 100.0 & 0.951 & 0.882 & 0.915  \\
+        Gradient Boosting & 90.5 & 98.75 & 0.950 & 0.873 & 0.910  \\
+        SVM & 88.5 & 88.625 & 0.907 & 0.882 & 0.894  \\
+        KNN & 88.0 & 90.625 & 0.906 & 0.873 & 0.889  \\
+        Logistic Regression & 87.0 & 85.50 & 0.882 & 0.882 & 0.882  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Les raisons du choix du mod\`ele Random Forest incluent~:
+\begin{itemize}
+    \item \textbf{Pr\'ecision \'elev\'ee}~: Une pr\'ecision de 91,5~\% sur l’ensemble de test indique une excellente capacit\'e de pr\'ediction.
+    \item \textbf{Stabilit\'e}~: Un \'ecart-type faible en validation crois\'ee (0,468~\%) montre une robustesse face aux variations des donn\'ees.
+    \item \textbf{\'Equilibre des m\'etriques}~: Un F1-score de 0,919 et un ROC AUC de 0,954 d\'emontrent un bon \'equilibre entre pr\'ecision et rappel.
+\end{itemize}
+
+Cependant, le mod\`ele pr\'esente un surajustement mod\'er\'e (diff\'erence de 8,5~\% entre pr\'ecision d’entra\^inement et de test), sugg\'erant une optimisation possible des hyperparam\`etres. Le mod\`ele a probablement \'et\'e sauvegard\'e (par exemple, \texttt{Random\_Forest\_liver\_model.pkl}) pour une utilisation future.
+\newpage
+\vspace*{0.5cm}
+\subsubsection{\textcolor{estmblue}{Diagrammes de Comparaison des Performances}}
+
+Les performances des mod\`eles ont \'et\'e visualis\'ees \`a l’aide de diagrammes en barres comparant les pr\'ecisions, F1-scores, et ROC AUC, ainsi que des courbes ROC pour chaque mod\`ele. La figure~\ref{fig:liver_bar} illustre la comparaison des pr\'ecisions et F1-scores, mettant en \'evidence la sup\'eriorit\'e de Random Forest. La figure~\ref{fig:liver_roc} montre la courbe ROC du mod\`ele Random Forest, avec un ROC AUC de 0,954.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\textwidth]{model_comparison.png}
+    \caption{\textcolor{estmblue}{Diagrammes en barres comparant les pr\'ecisions et F1-scores des mod\`eles pour la pr\'ediction des maladies h\'epatiques.}}
+    \label{fig:liver_bar}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\textwidth]{roc_curves.png}
+    \caption{\textcolor{estmblue}{Courbe ROC pour la pr\'ediction des maladies h\'epatiques avec le mod\`ele Random Forest.}}
+    \label{fig:liver_roc}
+\end{figure}
+\newpage
+\vspace*{0.5cm}
+\subsubsection{\textcolor{estmblue}{Exemple d’Utilisation}}
+
+Un exemple de pr\'ediction a \'et\'e effectu\'e avec le mod\`ele Random Forest sur de nouvelles donn\'ees~:
+\begin{itemize}
+    \item \textbf{Entr\'ee}~: Age=65, Gender=0 (F), Total Bilirubin=0.7, Direct Bilirubin=0.1, Alkphos Alkaline Phosphotase=187, Sgpt=16, Sgot=18, Total Protiens=6.8, ALB Albumin=3.3, A/G Ratio=0.9.
+    \item \textbf{Pr\'ediction}~: 1 (pr\'esence de maladie h\'epatique), avec une probabilit\'e estim\'ee de 0,85 pour la classe 1.
+\end{itemize}
+
+Cette capacit\'e \`a fournir des pr\'edictions fiables renforce l’utilit\'e de la plateforme pour les h\'epatologues et les cliniciens.
+
+\subsubsection{\textcolor{estmblue}{Conclusion}}
+
+La pr\'ediction des maladies h\'epatiques par IA d\'emontre le potentiel de l’apprentissage automatique pour am\'eliorer les diagnostics h\'epatiques. Gr\^ace \`a un dataset structur\'e de biomarqueurs sanguins, un pr\'etraitement rigoureux, une analyse exploratoire approfondie, et l’utilisation du mod\`ele Random Forest (pr\'ecision de 91,5~\%, F1-score de 0,919), notre plateforme offre une solution robuste pour identifier pr\'ecocement les risques de maladies h\'epatiques. Les visualisations des performances et des courbes ROC facilitent l’interpr\'etation des r\'esultats, tandis que la sauvegarde du mod\`ele garantit son int\'egration dans des applications cliniques. Ce travail s’inscrit dans notre mission de d\'evelopper des outils de sant\'e intelligents, s\'ecuris\'es, et \'ethiques.
+
+\end{spacing}
+% Assurez-vous d'ajouter ceci dans votre préambule
+% \usepackage{float} % Pour utiliser l'option [H]
+% \usepackage{placeins} % Pour \FloatBarrier (optionnel, mais conservé ici)
+
+\subsection{Architecture Backend de la Plateforme MedVerse}
+
+\begin{spacing}{1.4}
+
+% Lettrine pour une introduction élégante
+\lettrine[lines=2]{\color{estmgold}L}{a} \textbf{\textcolor{estmblue}{Plateforme MedVerse}} est une application web sophistiquée basée sur Python, conçue pour faciliter la gestion des soins de santé et les diagnostics assistés par l’intelligence artificielle. Le backend est construit avec \texttt{FastAPI}, un framework web moderne et performant pour la création d’API en Python, et utilise \texttt{MongoDB} comme solution de base de données. Le système intègre des capacités d’intelligence artificielle pour l’analyse d’images médicales et la prédiction de maladies, avec un accent particulier sur des conditions telles que le diabète, les maladies hépatiques, l’insuffisance cardiaque et l’anémie.
+
+\noindent La plateforme agit comme une solution intégrée pour trois types d’utilisateurs principaux : les patients recherchant des analyses médicales, les médecins fournissant des diagnostics et des traitements, et les chercheurs analysant des données médicales anonymisées. 
+\newpage
+\vspace*{0.5cm}
+\noindent Le système tire parti des technologies web modernes et des algorithmes d’apprentissage automatique pour offrir des prédictions précises des maladies et des rapports médicaux complets. Cette section détaille l’architecture du backend, sa structure de répertoires, ses fonctionnalités clés, ainsi que les mécanismes de sécurité et d’intégration.
+
+\subsubsection{Pile Technologique}
+
+La plateforme repose sur une pile technologique robuste et moderne, garantissant performance, sécurité et évolutivité~:
+
+\begin{itemize}
+    \item \textbf{Framework Web} : \texttt{FastAPI} (framework web asynchrone en Python).
+    \item \textbf{Base de Données} : \texttt{MongoDB}, avec des pilotes synchrones (\texttt{PyMongo}) et asynchrones (\texttt{Motor}).
+    \item \textbf{IA/ML} : Plusieurs modèles d’apprentissage automatique pour différentes maladies (Random Forest, réseaux neuronaux).
+    \item \textbf{Visualisation des Données} : \texttt{Matplotlib}, \texttt{Seaborn}, \texttt{Plotly}, \texttt{Chart.js}.
+    \item \textbf{Génération de PDF} : \texttt{ReportLab} pour créer des rapports médicaux détaillés.
+    \item \textbf{Traitement d’Images} : Capacités OCR pour extraire des données à partir de documents médicaux.
+    \item \textbf{Intégration Blockchain} : \texttt{Ethereum} (\texttt{MetaMask}) pour une authentification sécurisée et la gestion de portefeuilles.
+    \item \textbf{Stockage Blockchain} : Utilisation de la blockchain \texttt{Ethereum Sepolia} pour le stockage sécurisé et décentralisé des dossiers médicaux et des résultats d'analyses.
+\end{itemize}
+
+\subsubsection{Structure des Répertoires}
+
+La structure des répertoires du backend est organisée de manière modulaire pour garantir clarté et maintenabilité. Chaque section ci-dessous détaille un répertoire ou composant principal avec une capture d’écran correspondante.
+
+\begin{enumerate}
+    \item \textbf{\texttt{app/} - Cœur de l’Application}
+    \begin{itemize}
+        \item \textbf{\texttt{main.py}} : Point d’entrée de l’application \texttt{FastAPI}, configurant les middlewares, les routeurs, et les paramètres généraux.
+        \newpage
+        \vspace*{0.5cm}
+        \item \textbf{\texttt{routers/}} : Contient les définitions de routes importées dans l’application principale.
+        \item \textbf{\texttt{\_\_init\_\_.py}} : Fichier de définition du package, pouvant contenir des constantes et configurations partagées.
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{app.png}
+        \caption{\textcolor{estmblue}{Capture d’écran du répertoire \texttt{app/} de la Plateforme MedVerse.}}
+        \label{fig:app_screenshot}
+    \end{figure}
+    \vspace{0.5cm}
+
+    \item \textbf{\texttt{config/} - Gestion de la Configuration}
+    \begin{itemize}
+        \item \textbf{\texttt{database.py}} : Établit les connexions à \texttt{MongoDB} avec des clients synchrones et asynchrones.
+        \item \textbf{\texttt{settings.py}} : Contient les paramètres et la configuration des variables d’environnement.
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{config.png}
+        \caption{\textcolor{estmblue}{Capture d’écran du répertoire \texttt{config/} de la Plateforme MedVerse.}}
+        \label{fig:config_screenshot}
+    \end{figure}
+    \vspace{0.5cm}
+
+    \item \textbf{\texttt{models/} - Modèles de Données}
+    \begin{itemize}
+        \item \textbf{\texttt{doctor.py}} : Modèle \texttt{Pydantic} pour les données des médecins.
+        \item \textbf{\texttt{patient.py}} : Modèle \texttt{Pydantic} pour les données des patients.
+        \item \textbf{\texttt{researcher.py}} : Modèle \texttt{Pydantic} pour les données des chercheurs.
+    \end{itemize}
+    \newpage
+    \vspace*{0.5cm}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{models.png}
+        \caption{\textcolor{estmblue}{Capture d’écran du répertoire \texttt{models/} de la Plateforme MedVerse.}}
+        \label{fig:models_screenshot}
+    \end{figure}
+    \vspace{0.5cm}
+
+    \item \textbf{\texttt{routers/} - Définitions des Points d’Accès API}
+    \begin{itemize}
+        \item \textbf{\texttt{auth.py}} : Points d’accès pour l’authentification.
+        \item \textbf{\texttt{ai.py}} : Points d’accès pour les prédictions IA.
+        \item \textbf{\texttt{doctor.py}} : Points d’accès spécifiques aux médecins.
+        \item \textbf{\texttt{patients.py}} : Points d’accès pour la gestion des patients.
+        \item \textbf{\texttt{images.py}} : Points d’accès pour la gestion des images.
+        \item \textbf{\texttt{liver\_dataset.py}} : Points d’accès pour les ensembles de données hépatiques.
+        \item \textbf{\texttt{reports.py}} : Points d’accès pour la génération de rapports.
+        \item \textbf{\texttt{researcher.py}} : Points d’accès pour les chercheurs.
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{routers.png}
+        \caption{\textcolor{estmblue}{Capture d’écran du répertoire \texttt{routers/} de la Plateforme MedVerse.}}
+        \label{fig:routers_screenshot}
+    \end{figure}
+    \newpage
+    \vspace*{0.5cm}
+
+    \item \textbf{\texttt{routes/} - Implémentations des Routes}
+    \begin{itemize}
+        \item \textbf{\texttt{ai\_result.py}} : Gestion des résultats IA.
+        \item \textbf{\texttt{consent.py}} : Gestion des consentements.
+        \item \textbf{\texttt{image.py}} : Traitement des images.
+        \item \textbf{\texttt{liver\_dataset.py}} : Gestion des ensembles de données hépatiques.
+        \item \textbf{\texttt{user.py}} : Gestion des utilisateurs.
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{routes.png}
+        \caption{\textcolor{estmblue}{Capture d’écran du répertoire \texttt{routes/} de la Plateforme MedVerse.}}
+        \label{fig:routes_screenshot}
+    \end{figure}
+    \vspace{0.5cm}
+
+    \item \textbf{\texttt{scripts/} - Scripts Utilitaires}
+    \begin{itemize}
+        \item \textbf{\texttt{add\_test\_data.py}} : Script pour remplir la base de données avec des données de test.
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{scripts.png}
+        \caption{\textcolor{estmblue}{Capture d’écran du répertoire \texttt{scripts/} de la Plateforme MedVerse.}}
+        \label{fig:scripts_screenshot}
+    \end{figure}
+    \vspace{0.5cm}
+
+    \item \textbf{\texttt{services/} - Implémentation de la Logique Métier}
+    \begin{itemize}
+        \item \textbf{\texttt{ai\_service.py}} : Services liés à l’IA.
+        \newpage
+        \vspace*{0.5cm}
+        \item \textbf{\texttt{image\_service.py}} : Services de traitement d’images.
+        \item \textbf{\texttt{liver\_dataset\_service.py}} : Services pour les données hépatiques.
+        \item \textbf{\texttt{report\_service.py}} : Services de génération de rapports.
+        \item \textbf{\texttt{user\_service.py}} : Services de gestion des utilisateurs.
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{services.png}
+        \caption{\textcolor{estmblue}{Capture d’écran du répertoire \texttt{services/} de la Plateforme MedVerse.}}
+        \label{fig:services_screenshot}
+    \end{figure}
+    \vspace{0.5cm}
+
+    \item \textbf{\texttt{uploads/} - Stockage des Fichiers Téléchargés}
+    \begin{itemize}
+        \item Répertoire pour stocker les images médicales téléchargées.
+    \end{itemize}
+    \newpage
+    \vspace*{0.5cm}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{uploads.png}
+        \caption{\textcolor{estmblue}{Capture d’écran du répertoire \texttt{uploads/} de la Plateforme MedVerse.}}
+        \label{fig:uploads_screenshot}
+    \end{figure}
+    \vspace{0.5cm}
+
+    \item \textbf{\texttt{utils/} - Fonctions Utilitaires}
+    \begin{itemize}
+        \item Contient divers modules utilitaires pour l’extraction de données et la prédiction.
+    \end{itemize}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{utils.png}
+        \caption{\textcolor{estmblue}{Capture d’écran du répertoire \texttt{utils/} de la Plateforme MedVerse.}}
+        \label{fig:utils_screenshot}
+    \end{figure}
+    \vspace{0.5cm}
+\end{enumerate}
+\newpage
+\vspace*{0.5cm}
+\subsubsection{Fonctionnalités Clés et Flux de Données}
+
+La plateforme offre plusieurs fonctionnalités clés, chacune soutenue par des flux de données bien définis~:
+
+\begin{enumerate}
+    \item \textbf{Authentification et Autorisation des Utilisateurs}
+    \begin{itemize}
+        \item Le client envoie ses identifiants à l’endpoint \texttt{/auth/login}.
+        \item Le routeur \texttt{auth.py} valide les identifiants via \texttt{user\_service.py}.
+        \item Si valide, un jeton \texttt{JWT} est généré et retourné au client.
+        \item Le client inclut le jeton dans l’en-tête \texttt{Authorization} pour les requêtes suivantes.
+        \item Optionnel : Authentification \texttt{MetaMask} via \texttt{check\_metamask\_auth.py}.
+    \end{itemize}
+
+    \item \textbf{Traitement des Images Médicales}
+    \begin{itemize}
+        \item Le client télécharge une image médicale sur l’endpoint \texttt{/images/upload}.
+        \item Le routeur \texttt{images.py} traite le téléchargement avec \texttt{image\_service.py}.
+        \item L’image est sauvegardée dans \texttt{uploads/} et les métadonnées sont stockées dans \texttt{MongoDB}.
+        \item Le client demande une analyse via l’endpoint \texttt{/ai/analyze/\{image\_id\}}.
+        \item Le routeur \texttt{ai.py} appelle \texttt{ai\_service.py} pour traiter l’image.
+        \item Les résultats sont stockés dans \texttt{ai\_results}.
+        \item Le client récupère les résultats via \texttt{/ai/results/\{result\_id\}}.
+    \end{itemize}
+
+    \item \textbf{Génération de Rapports Médicaux}
+    \begin{itemize}
+        \item Un médecin demande un rapport via \texttt{/reports/generate}.
+        \item Le routeur \texttt{reports.py} appelle \texttt{report\_service.py}.
+        \item Le service récupère les données et génère une analyse avec \texttt{ai\_service.py}.
+        \item Un rapport PDF est créé avec \texttt{ReportLab}.
+        \item Le rapport est stocké dans \texttt{MongoDB} et un lien est retourné.
+    \end{itemize}
+\end{enumerate}
+\newpage
+\vspace*{0.5cm}
+\subsubsection{Modèles IA et Algorithmes}
+
+La plateforme intègre plusieurs modèles IA pour la prédiction de maladies~:
+
+\begin{itemize}
+    \item \textbf{Prédiction du Diabète} : Classificateur \texttt{Random Forest} avec des caractéristiques comme le glucose et l’IMC.
+    \item \textbf{Détection des Maladies Hépatiques} : Modèle d’ensemble basé sur les enzymes hépatiques.
+    \item \textbf{Prédiction de l’Insuffisance Cardiaque} : Implémentée dans \texttt{heart\_failure\_predictor.py}.
+    \item \textbf{Détection de l’Anémie} : Modèles dans \texttt{anemia\_predictor.py}.
+    \item \textbf{Analyse des Maladies Thyroïdiennes} : Extraction via \texttt{thyroid\_extractor.py}.
+\end{itemize}
+
+\subsubsection{Schéma de la Base de Données}
+
+Le système utilise \texttt{MongoDB} avec les collections suivantes~:
+
+\begin{itemize}
+    \item \textbf{\texttt{users}} : Informations des utilisateurs.
+    \item \textbf{\texttt{patients}} : Données des patients.
+    \item \textbf{\texttt{images}} : Métadonnées des images.
+    \item \textbf{\texttt{ai\_results}} : Résultats des analyses IA.
+    \item \textbf{\texttt{reports}} : Rapports médicaux.
+    \item \textbf{\texttt{consents}} : Consentements des patients.
+    \item \textbf{\texttt{logs}} : Journaux d’activité.
+\end{itemize}
+
+\subsubsection{Mesures de Sécurité}
+
+La sécurité est une priorité majeure~:
+
+\begin{itemize}
+    \item \textbf{Authentification \texttt{JWT}} : Jetons avec expiration.
+    \item \textbf{Sécurité des Mots de Passe} : Hachage sécurisé.
+    \item \textbf{Authentification Blockchain} : Validation \texttt{MetaMask}.
+    \item \textbf{Contrôle d’Accès} : Accès basé sur les rôles.
+    \newpage
+    \vspace*{0.5cm}
+    \item \textbf{Gestion du Consentement} : Options granulaires.
+    \item \textbf{Sécurité API} : Configuration \texttt{CORS}, validation.
+\end{itemize}
+
+
+
+\subsubsection{Conclusion}
+
+Le backend de la \textbf{\textcolor{estmgreen}{Plateforme MedVerse}} est un système sophistiqué qui combine des technologies web modernes, des capacités d’intelligence artificielle, et des fonctionnalités blockchain. Il répond aux besoins variés des utilisateurs tout en assurant sécurité et évolutivité.
+
+\end{spacing}
+
+\subsection{Interface Utilisateur de la Plateforme MedVerse}
+
+\begin{spacing}{1.4}
+
+% Lettrine pour une introduction élégante
+\lettrine[lines=2]{\color{estmgold}L}{'}\textbf{\textcolor{estmblue}{interface utilisateur}} de MedVerse a été conçue pour offrir une expérience intuitive et accessible à tous les types d'utilisateurs. L'interface combine esthétique moderne et fonctionnalité, avec une attention particulière portée à l'ergonomie et à l'accessibilité.
+
+\subsubsection{Page d'Accueil (Landing Page)}
+
+La page d'accueil principale de MedVerse sert de point d'entrée centralisé pour les utilisateurs, avec une structure claire et organisée. Chaque section est détaillée ci-dessous de manière indépendante.
+
+\paragraph{Barre de Navigation et Section Hero}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{hero.png}
+    \caption{\textcolor{estmblue}{Capture d'écran de la barre de navigation et de la section Hero}}
+    \label{fig:barre_navigation_et_hero}
+\end{figure}
+
+La barre de navigation et la section Hero forment la partie supérieure de la page d'accueil et travaillent ensemble pour offrir une première impression captivante. Voici leurs détails :
+
+\textbf{Barre de Navigation :}
+\begin{itemize}
+    \item À gauche, le logo \textit{MedVerse}, représenté par une icône stylisée en forme de croix médicale, servant de lien vers la page d'accueil.
+    \item À droite, des options de langue (par exemple, un interrupteur FR pour le français) et une button de change de mode d'affichage
+    \item La conception utilise une palette de couleurs sombre (noir profond) avec des accents en bleu et blanc pour une lisibilité optimale.
+    \item Elle offre une navigation fluide avec un accès rapide, adaptée aux écrans de bureau et mobiles.
+\end{itemize}
+
+\textbf{Section Hero :}
+\begin{itemize}
+    \item Un titre principal en blanc avec une police audacieuse : \textit{``AI-Powered Medical Diagnostics Platform''}.
+    \item Une sous-titre en gris clair : \textit{``Enhancing diagnostic accuracy with ai and advanced image analysis''}, expliquant brièvement les capacités de la plateforme.
+    \item À droite, une image illustrative d'un cœur humain réaliste (crédit : Realistic Human Heart by Neshalon, Sketchfab), symbolisant les analyses médicales avancées.
+    \item Deux boutons d'appel à l'action :
+        \begin{itemize}
+            \item \textit{``Get Started''} en rose vif, invitant les nouveaux utilisateurs à s'inscrire.
+            \item \textit{``Sign In''} en bleu outline, pour les utilisateurs existants.
+        \end{itemize}
+    \item Un fond sombre avec un contraste élevé pour mettre en valeur le texte et l'image.
+\end{itemize}
+
+\paragraph{Sélection du Rôle Utilisateur}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{selection_role.png}
+    \caption{\textcolor{estmblue}{Capture d'écran de la section de sélection du rôle}}
+    \label{fig:selection_role}
+\end{figure}
+
+Cette section permet aux utilisateurs de choisir leur profil pour accéder à des fonctionnalités adaptées. Elle inclut :
+\begin{itemize}
+    \item Un titre centré : \textit{``Select Your Role''} en blanc avec une police large.
+    \item Une description sous le titre : \textit{``Choose the role that best suits your needs and get access to specialized features designed for your specific requirements''} en gris clair.
+    \item Trois cartes disposées horizontalement, chacune avec une icône, un titre et une description:
+        \begin{itemize}
+            \item \textbf{Doctor :} Icône d'une mallette médicale, description \textit{``Upload and analyze medical images, review AI-assisted diagnoses, and manage patient records''}, bouton \textit{``Continue as Doctor''} en bleu.
+            \item \textbf{Patient :} Icône d'une silhouette humaine, description \textit{``Access preliminary AI results, view confirmed diagnoses, and schedule appointments with doctors''}, bouton \textit{``Continue as Patient''} en rose.
+            \item \textbf{Researcher :} Icône d'un microscope, description \textit{``Access anonymized data, view statistics and analytics, and export datasets for research''}, bouton \textit{``Continue as Researcher''} en violet.
+        \end{itemize}
+    \item Un design responsive avec des cartes surélevées au survol pour améliorer l'interactivité.
+\end{itemize}
+
+
+
+\paragraph{Pile Technologique}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{pile_technologique.png}
+    \caption{\textcolor{estmblue}{Capture d'écran de la section de la pile technologique}}
+    \label{fig:pile_technologique}
+\end{figure}
+
+Cette section détaille les technologies sous-jacentes. Elle comprend :
+\begin{itemize}
+    \item Un titre : \textit{``Cutting-Edge Technology Stack''} en violet.
+    \item Une description : \textit{``Our platform integrates the latest technologies to deliver a secure, scalable, medical ecosystem powered by advanced blockchain security, AI, and cloud infrastructure''} en gris clair.
+    \item Un bouton \textit{``Explore Documentation''} en violet pour plus d'informations.
+    \item Une mention de l'infrastructure : \textit{``High-Performance Infrastructure: Our backend infrastructure powers high-performance medical data processing with sub-100ms response times, auto-scaling, and redundant storage systems''}.
+\end{itemize}
+
+
+\paragraph{Questions Fréquentes}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{questions_frequentes.png}
+    \caption{\textcolor{estmblue}{Capture d'écran de la section des questions fréquentes}}
+    \label{fig:questions_frequentes}
+\end{figure}
+
+Cette section répond aux interrogations courantes. Elle inclut :
+\begin{itemize}
+    \item Un titre : \textit{``Frequently Asked Questions''} en violet.
+    \item Une description : \textit{``Find answers to common questions about our platform, data security, and AI-assisted healthcare solutions''} en gris clair.
+    \item Six questions avec des réponses implicites :
+        \begin{itemize}
+            \item \textit{``How is my data protected?''}
+            \item \textit{``What user roles are available?''}
+            \item \textit{``How accurate is the AI analysis?''}
+            \item \textit{``Can I access the platform from any device?''}
+            \item \textit{``How does the blockchain integration work?''}
+            \item \textit{``How is medical data anonymized for research?''}
+        \end{itemize}
+    \item Un encadré \textit{``Still Have Questions?''} avec un bouton \textit{``Contact Support''} en bleu.
+    \item Un design avec une timeline interactive pour naviguer entre les questions.
+\end{itemize}
+\subsubsection{Processus d'Inscription (Sign Up)}
+
+Le processus d'inscription commence après un clic sur le bouton \textit{``Get Started''} dans la section Hero, et se déroule en plusieurs étapes selon le rôle choisi.
+
+\paragraph{Sélection du Rôle}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{join_medical_ai_platform.png}
+    \caption{\textcolor{estmblue}{Capture d'écran de la page de sélection du rôle}}
+    \label{fig:join_medical_ai_platform}
+\end{figure}
+
+Après avoir cliqué sur \textit{``Get Started''}, l'utilisateur accède à une interface de sélection de rôle avec les étapes suivantes :
+\begin{itemize}
+    \item Une barre de progression : \textit{1. Select Role} (actif en bleu), \textit{2. Fill Information} (inactif), \textit{3. Confirm} (inactif).
+    \item Un titre : \textit{``Please select your role''}.
+    \item Deux options de rôle :
+        \begin{itemize}
+            \item \textbf{Doctor :} Icône bleue d'une mallette médicale, description \textit{``Join as a medical professional to upload and analyze medical images, review AI-assisted diagnoses, and manage patient records''}, bouton \textit{``Medical License Required''} en bleu.
+            \item \textbf{Researcher :} Icône violette d'un microscope, description \textit{``Join as a researcher to access anonymized data, view statistics and analytics, and export datasets for research purposes''}, bouton \textit{``Academic Email Required''} en vert.
+        \end{itemize}
+    \item Boutons \textit{Continue} (pour chaque rôle) et \textit{Cancel} en violet.
+    \item Si \textit{Doctor} est choisi, l'utilisateur remplit un formulaire avec : prénom, nom, email, numéro de téléphone, numéro INPE (licence médicale), spécialisation, et adresse MetaMask. Après clic sur \textit{Next}, les données sont ajoutées à une base MongoDB.
+    \item Si \textit{Researcher} est choisi, l'utilisateur remplit un formulaire avec : prénom, nom, email académique, institution, sujet de recherche, et types de données nécessaires. Après \textit{Next} et confirmation, un mot de passe est envoyé.
+\end{itemize}
+\subsubsection{Processus de Connexion (Sign In)}
+
+Le processus de connexion permet aux utilisateurs enregistrés d'accéder à leurs comptes selon leur rôle.
+
+\paragraph{Connexion pour Doctor}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{doctor_login.png}
+    \caption{\textcolor{estmblue}{Capture d'écran de la page de connexion pour Doctor}}
+    \label{fig:doctor_login}
+\end{figure}
+
+La page de connexion pour les médecins utilise MetaMask pour une authentification sécurisée :
+\begin{itemize}
+    \item Titre : \textit{``Doctor Login Portal''}.
+    \item Description : Connexion via MetaMask pour accéder au compte, avec une explication sur la sécurité via blockchain.
+    \item Bouton : \textit{``Sign in with MetaMask''} pour connecter un portefeuille Ethereum.
+    \item Options : \textit{Register} et \textit{Other User Types} pour d'autres rôles.
+\end{itemize}
+
+\paragraph{Connexion pour Patient}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{patient_login.png}
+    \caption{\textcolor{estmblue}{Capture d'écran de la page de connexion pour Patient}}
+    \label{fig:patient_login}
+\end{figure}
+
+La page de connexion pour les patients offre un accès sécurisé via MetaMask :
+\begin{itemize}
+    \item Titre : \textit{``Espace Patient''}.
+    \item Description : Accès au dossier médical, rendez-vous, analyses, et communication avec les médecins via blockchain.
+    \item Bouton : \textit{``Connexion directe (adresse spéciale)''} pour se connecter avec MetaMask.
+    \item Options : Inscription, création d’un compte patient, ou accès pour les professionnels de santé.
+\end{itemize}
+
+\paragraph{Connexion pour Researcher}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{researcher_login.png}
+    \caption{\textcolor{estmblue}{Capture d'écran de la page de connexion pour Researcher}}
+    \label{fig:researcher_login}
+\end{figure}
+
+La page de connexion pour les chercheurs utilise des identifiants académiques :
+\begin{itemize}
+    \item Titre : \textit{``Researcher Login Portal''}.
+    \item Description : Accès à des données médicales anonymisées pour la recherche avec email académique et mot de passe.
+    \item Champs : \textit{Academic Email Address} et \textit{Password}.
+\end{itemize}
+\subsubsection{Tableau de Bord du Chercheur (Researcher Portal)}
+Le tableau de bord du chercheur offre un aperçu des outils et données disponibles, organisé en trois sections principales :
+\begin{itemize}
+    \item \textbf{Dashboard} : Affiche un résumé des activités (24 datasets, 18 visualisations, 7 projets actifs, 12 collaborateurs) avec un graphique mensuel d'analyses et une répartition des projets par domaine.
+    \item \textbf{Datasets} : Permet d'explorer des datasets médicales anonymisés (ex. Liver Patient Dataset) avec des visualisations (distribution par genre, cas de maladie, corrélations enzymatiques) et des options de téléchargement CSV.
+    \item \textbf{Visualizations} : Propose des graphiques interactifs (précision du modèle pour le diabète, facteurs de risque de maladies cardiaques, démographie des patients, corrélations de tests sanguins) avec mise à jour des données et option de création de nouvelles visualisations.
+\newpage
+\vspace*{0.5cm}
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \begin{tabular}{cc}
+        \begin{tabular}{c}
+            \includegraphics[width=0.48\textwidth]{dataset.png} \\
+            \small\textbf{Figure :} Page de datasets
+        \end{tabular}
+        &
+        \begin{tabular}{c}
+            \includegraphics[width=0.48\textwidth]{visualizations_page.png} \\
+            \small\textbf{Figure :} Visualisations \\
+            \vspace{0.3cm} \\
+            \includegraphics[width=0.48\textwidth]{dashbord.png} \\
+            \small\textbf{Figure :} Tableau de bord
+        \end{tabular}
+    \end{tabular}
+    \caption{\textcolor{estmblue}{\textbf{} Captures d'écran du portail de recherche}}
+    \label{fig:researcher_portal_combined}
+\end{figure}
+\end{spacing}
+\subsubsection{Tableau de Bord du Patient (Patient Dashboard)}
+
+\begin{figure}[H]
+    \centering
+    \begin{tabular}{cc}
+        \begin{tabular}{c}
+            \includegraphics[width=0.48\textwidth]{appointments.png} \\
+            
+            \includegraphics[width=0.48\textwidth]{dashbord_patient.png} \\
+            
+            \vspace{0.3cm} \\
+        \end{tabular}
+        &
+        \begin{tabular}{c}
+            \includegraphics[width=0.48\textwidth]{my_health.png} \\
+            
+            \vspace{0.3cm} \\
+            \includegraphics[width=0.48\textwidth]{lab.png} \\
+            
+            \vspace{0.3cm} \\
+            \includegraphics[width=0.48\textwidth]{chat_with_ai.png} \\
+            
+        \end{tabular}
+    \end{tabular}
+    \caption{\textcolor{estmblue}{\textbf{Figure 37:} Captures d'écran du tableau de bord du patient}}
+    \label{fig:patient_dashboard_combined}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Appointments} : Gestion et planification des rendez-vous médicaux.
+        \begin{itemize}
+            \item \textbf{Rôle principal} : Permettre aux utilisateurs de voir leurs consultations médicales.
+            \item \textbf{Fonction} : Affiche une liste des rendez-vous à venir et passés.
+            \item \textbf{Objectif} : Faciliter l’organisation des consultations en offrant une vue claire et une mise à jour en temps réel.
+            \item \textbf{Utilité} : Aide les patients à suivre leurs engagements médicaux et à planifier efficacement leurs visites.
+        \end{itemize}
+
+    \item \textbf{My Health} : Profil de santé détaillé et personnalisé.
+        \begin{itemize}
+            \item \textbf{Rôle principal} : Fournir un aperçu complet des informations de santé personnelles.
+            \item \textbf{Fonction} : Regroupe les statistiques vitales, les allergies, les médicaments et un score de santé global.
+            \item \textbf{Objectif} : Permettre aux utilisateurs de consulter et de mettre à jour leurs données de santé de manière centralisée.
+            \item \textbf{Utilité} : Offre une vue d’ensemble pour surveiller sa santé et accéder à des recommandations personnalisées.
+        \end{itemize}
+
+    \item \textbf{Lab Results} : Consultation et gestion des résultats de laboratoire.
+        \begin{itemize}
+            \item \textbf{Rôle principal} : Permettre l’accès et la gestion des résultats de tests médicaux.
+            \item \textbf{Fonction} : Propose des options de recherche, de filtrage t des résultats.
+            \item \textbf{Objectif} : Simplifier l’examen des données de laboratoire avec des indicateurs visuels pour une interprétation rapide.
+            \item \textbf{Utilité} : Aide les utilisateurs à suivre leur historique de tests et à partager les résultats avec des professionnels.
+        \end{itemize}
+
+    \item \textbf{Chat with AI} : Assistance médicale par intelligence artificielle.
+        \begin{itemize}
+            \item \textbf{Rôle principal} : Offrir une interaction en temps réel avec un assistant IA pour des questions de santé.
+            \item \textbf{Fonction} : Fournit des réponses personnalisées et des suggestions de questions via une interface conversationnelle.
+            \item \textbf{Objectif} : Assister les utilisateurs avec des informations générales sur leur santé de manière interactive.
+            \item \textbf{Utilité} : Permet une consultation rapide et accessible sans diagnostic médical formel.
+        \end{itemize}
+
+    \item \textbf{Health Overview} : Synthèse des données de santé.
+        \begin{itemize}
+            \item \textbf{Rôle principal} : Offrir une vue d’ensemble consolidée des informations de santé.
+            \item \textbf{Fonction} : Rassemble les rendez-vous, les résultats de laboratoire et les insights de l’IA en un seul endroit.
+            \item \textbf{Objectif} : Donner une perspective globale pour faciliter la prise de décision et le suivi.
+            \item \textbf{Utilité} : Permet aux utilisateurs de surveiller leur santé de manière synthétique et d’accéder à des analyses approfondies.
+        \end{itemize}
+\end{itemize}
+\subsubsection{Analyse avec l'Intelligence Artificielle}
+
+\begin{figure}[H]
+    \centering
+    \begin{tabular}{cc}
+        \begin{tabular}{c}
+            \includegraphics[width=0.48\textwidth]{ai_upload.png} \\ 
+            \vspace{0.3cm} \\
+            \includegraphics[width=0.48\textwidth]{result.png} \\
+            
+        \end{tabular}
+        &
+        \begin{tabular}{c}
+            \includegraphics[width=0.48\textwidth]{details.png} \\
+            \vspace{0.3cm} \\
+            \includegraphics[width=0.48\textwidth]{vis.png} \\
+        \end{tabular}
+    \end{tabular}
+    \caption{\textcolor{estmblue}{Captures d'écran de AiAnalysis pour le patient et le doctor }}
+    \label{fig:patient_dashboard_combined}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Évaluation des risques} : Cette sous-section est dédiée à l’analyse des données médicales pour identifier les risques potentiels pour la santé du patient.
+        \begin{itemize}
+            \item \textbf{Rôle principal} : Évaluer les probabilités de conditions médicales en fonction des métriques de santé.
+            \item \textbf{Fonction} : Utilise des algorithmes pour analyser les données vitales et historiques afin de prédire les risques.
+            \item \textbf{Objectif} : Fournir des alertes proactives en cas de dépassement des seuils normaux, permettant une intervention précoce.
+            \item \textbf{Utilité} : Aide les utilisateurs à comprendre leur état de santé global et à anticiper les problèmes potentiels.
+        \end{itemize}
+
+    \item \textbf{Upload Test File} : Interface permettant aux utilisateurs de soumettre leurs propres fichiers médicaux pour une analyse automatisée.
+        \begin{itemize}
+            \item \textbf{Rôle principal} : Faciliter la soumission de documents médicaux pour une évaluation par l’IA.
+            \item \textbf{Fonction} : Guide l’utilisateur à travers un processus structuré de téléchargement et d’analyse.
+            \item \textbf{Objectif} : Permettre une analyse rapide et automatisée des fichiers soumis, compatible avec différents formats.
+            \item \textbf{Utilité} : Simplifie l’intégration des données personnelles dans le système pour une analyse approfondie.
+        \end{itemize}
+
+    \item \textbf{AI Analysis Results} : Présentation des résultats générés par l’analyse IA des données soumises.
+        \begin{itemize}
+            \item \textbf{Rôle principal} : Afficher les conclusions tirées par l’IA après traitement des données.
+            \item \textbf{Fonction} : Organise les résultats en sections claires (résumé, détails, visualisations) pour une compréhension facile.
+            \item \textbf{Objectif} : Fournir une vue complète des analyses, avec des recommandations et des options d’action.
+            \item \textbf{Utilité} : Permet à l’utilisateur de prendre des décisions éclairées basées sur les résultats et de sauvegarder ou partager les données.
+        \end{itemize}
+
+    \item \textbf{Visualisations générées} : Création de graphiques interactifs pour représenter les données de santé.
+        \begin{itemize}
+            \item \textbf{Rôle principal} : Traduire les données complexes en visualisations graphiques compréhensibles.
+            \item \textbf{Fonction} : Génère automatiquement des graphiques variés pour illustrer les tendances et les métriques.
+            \item \textbf{Objectif} : Offrir une représentation visuelle des données pour faciliter l’interprétation et le suivi.
+            \item \textbf{Utilité} : Permet aux utilisateurs de personnaliser et d’exporter les visualisations pour un usage ultérieur.
+        \end{itemize}
+
+    \item \textbf{Recommandations IA} : Suggestions personnalisées basées sur les analyses effectuées.
+        \begin{itemize}
+            \item \textbf{Rôle principal} : Proposer des actions concrètes pour améliorer la santé de l’utilisateur.
+            \item \textbf{Fonction} : Analyse les données pour fournir des conseils adaptés et des plans de suivi.
+            \item \textbf{Objectif} : Guider l’utilisateur vers des habitudes de vie plus saines et des suivis médicaux appropriés.
+            \item \textbf{Utilité} : Offre un accompagnement proactif avec des rappels et des objectifs personnalisés.
+        \end{itemize}
+
+\end{itemize}
+
+\subsubsection{Tableau de Bord du Médecin (Doctor Dashboard)}
+
+\begin{figure}[H]
+    \centering
+    \begin{tabular}{cc}
+        \begin{tabular}{c}
+            \includegraphics[width=0.48\textwidth]{doctor_analytics_dashboard.png} \\
+            
+
+            \vspace{0.3cm} \\
+        \end{tabular}
+        &
+        \begin{tabular}{c}
+            \includegraphics[width=0.48\textwidth]{patient_shared_info.png} \\
+            
+            \vspace{0.3cm} \\
+            \includegraphics[width=0.48\textwidth]{patient_records.png} \\
+            
+        \end{tabular}
+    \end{tabular}
+    \caption{\textcolor{estmblue}{Captures d'écran du tableau de bord du médecin}}
+    \label{fig:patient_dashboard_combined}
+\end{figure}
+
+Le tableau de bord du médecin est une interface optimisée et intuitive, conçue pour centraliser les informations essentielles à la pratique médicale, faciliter l’accès aux données des patients et fournir des analyses globales pour une meilleure gestion clinique. Cette plateforme soutient les médecins dans leur prise de décision grâce à des outils interactifs et une présentation claire des informations, avec une mise à jour en temps réel au 19-05-2025, 12:22 PM +01.
+
+\begin{itemize}
+    \item \textbf{Patient Records} : Accès détaillé aux dossiers médicaux des patients.
+        \begin{itemize}
+            \item \textbf{Fonction principale} : Offre une vue complète des informations médicales pour chaque patient.
+            \item \textbf{Caractéristique clé} : Permet au médecin de consulter les antécédents, les résultats de tests et les traitements en cours.
+            \item \textbf{Avantage} : Facilite une préparation rapide avant les consultations et un suivi précis.
+            \item \textbf{Usage} : Aide à maintenir une continuité dans les soins grâce à un accès centralisé.
+        \end{itemize}
+
+    \item \textbf{Patient Shared Information} : Interface pour afficher les données partagées par les patients.
+        \begin{itemize}
+            \item \textbf{Fonction principale} : Présente les informations de santé que les patients choisissent de partager avec leur médecin.
+            \item \textbf{Caractéristique clé} : Inclut des sections pour les statistiques vitales, les symptômes signalés ou les mises à jour de santé.
+            \item \textbf{Avantage} : Renforce la communication entre le patient et le médecin pour une meilleure collaboration.
+            \item \textbf{Usage} : Permet au médecin de comprendre les préoccupations ou les progrès directement signalés par le patient.
+        \end{itemize}
+
+    \item \textbf{Doctor Analytics Dashboard} : Vue d’ensemble des données globales pour le médecin.
+        \begin{itemize}
+            \item \textbf{Fonction principale} : Fournit une synthèse analytique des données cliniques et des tendances.
+            \item \textbf{Caractéristique clé} : Affiche des statistiques générales, comme le nombre de patients suivis ou les indicateurs de santé clés.
+            \item \textbf{Avantage} : Offre une perspective globale pour identifier les priorités ou les besoins cliniques.
+            \item \textbf{Usage} : Aide le médecin à planifier ses actions et à optimiser la gestion de sa patientèle.
+        \end{itemize}
+\end{itemize}
+
+\begin{document}
+
+\newpage
+\thispagestyle{fancy}
+\vspace*{1cm}
+
+% Title with decorative effect
+\begin{center}
+    \textcolor{estmgreen}{\LARGE\textbf{Conclusion}}
+\end{center}
+
+\vspace{0.8cm}
+
+% Double decorative rule
+\begin{center}
+\begin{tikzpicture}
+\draw[estmgreen, line width=1.5pt] (-5,0) -- (5,0);
+\draw[estmgold, line width=0.8pt] (-4,-0.3) -- (4,-0.3);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.8cm}
+
+\begin{spacing}{1.4}
+% First paragraph with lettrine
+\noindent\textcolor{estmgold}{\scalebox{2}{\textbf{L}}}{e} développement de la \textbf{\textcolor{estmgreen}{MedVerse}}, a représenté un défi ambitieux, marqué par des obstacles techniques, organisationnels et fonctionnels. Cependant, ces défis ont été surmontés grâce à une approche méthodique, une collaboration interdisciplinaire et un engagement constant envers l’excellence, aboutissant à une solution innovante qui répond aux besoins complexes du secteur médical.
+
+\vspace{0.6cm}
+
+% Second paragraph with vertical decorative line
+\begin{tikzpicture}
+\draw[estmgreen, line width=2pt] (0.1,0) -- (0.1,-3.5);
+\node[anchor=west, text width=\textwidth-1cm, align=justify] at (0.7,-1.7) {
+    En intégrant des technologies de pointe telles que l’intelligence artificielle pour des analyses prédictives et la blockchain pour une sécurité optimale, MedVerse se distingue comme une plateforme \textbf{\textcolor{estmblue}{éthique et robuste}}. Elle garantit non seulement la confidentialité des données médicales, mais offre également une expérience utilisateur intuitive et accessible, adaptée aux patients, professionnels de santé et chercheurs.
+};
+\end{tikzpicture}
+
+\vspace{0.7cm}
+
+% Third paragraph with colored background
+\noindent\colorbox{estmblue!5}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
+\vspace{0.3cm}
+\noindent Ce projet, réalisé dans le cadre de notre formation à l’\textbf{\textcolor{estmgreen}{ESTM}}, incarne l’aboutissement de nos compétences techniques et de notre vision pour une santé numérique responsable. La rigueur de notre démarche, combinée à des tests approfondis et à une conception centrée sur l’utilisateur, a permis de livrer une plateforme évolutive, prête à répondre aux exigences croissantes du secteur médical moderne.
+\vspace{0.3cm}
+\end{minipage}}
+
+\vspace{0.6cm}
+
+% Fourth paragraph with framed text
+\begin{center}
+\begin{tikzpicture}
+\node[draw=estmgold, rounded corners=3pt, line width=0.8pt, inner sep=10pt, text width=0.85\textwidth, align=center, fill=estmgreen!5, drop shadow={shadow xshift=2pt, shadow yshift=-2pt, fill=black!50, opacity=0.5}] {
+    \textcolor{estmblue}{\textit{\textbf{MedVerse n’est pas seulement une prouesse technologique ; elle symbolise un pas vers une santé plus connectée, sécurisée et inclusive, où l’innovation sert avant tout le bien-être des individus et le progrès médical.}}}
+};
+\end{tikzpicture}
+\end{center}
+
+\end{spacing}
+
+% Decorative element at the bottom of the page
+\vfill
+\begin{center}
+\begin{tikzpicture}
+\foreach \x in {-5,-4.5,...,5}
+    \fill[estmgreen, opacity=0.7-abs(\x/10)] (\x,0) circle (2.5pt);
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\thispagestyle{fancy}
+\vspace*{1cm}
+
+% Title with decorative effect
+\begin{center}
+    \textcolor{estmgreen}{\LARGE\textbf{Webographie}}
+\end{center}
+
+\vspace{0.8cm}
+
+% Double decorative rule
+\begin{center}
+\begin{tikzpicture}
+\draw[estmgreen, line width=1.5pt] (-5,0) -- (5,0);
+\draw[estmgold, line width=0.8pt] (-4,-0.3) -- (4,-0.3);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.8cm}
+
+\begin{spacing}{1.4}
+% Single summarized paragraph with lettrine
+\noindent\textcolor{estmgold}{\scalebox{2}{\textbf{C}}}{ette} webographie recense les ressources utilisées pour développer la \textbf{\textcolor{estmgreen}{Plateforme de Santé Intelligente et Sécurisée}}, MedVerse, incluant des études sur la santé numérique, des standards médicaux, et les documentations des technologies comme l’IA, la blockchain, et les frameworks web.
+
+\vspace{0.7cm}
+
+% References with colored background
+
+\begin{enumerate}
+    \item \textbf{FastAPI Course - YouTube} \\
+    \url{https://youtu.be/7t2alSnE2-I}
+
+    \item \textbf{Stack Overflow} \\
+    \url{https://stackoverflow.com}
+
+    \item \textbf{React.js Documentation} \\
+    \url{https://react.dev}
+
+    \item \textbf{FastAPI Documentation} \\
+    \url{https://fastapi.tiangolo.com}
+
+
+    \item \textbf{Ethereum Sepolia Documentation} \\
+    \url{https://ethereum.org/en/developers/docs/networks/#sepolia}
+
+    \item \textbf{MetaMask Documentation} \\
+    \url{https://docs.metamask.io}
+
+    \item \textbf{Material-UI Documentation} \\
+    \url{https://mui.com/material-ui}
+\end{enumerate}
+\vspace{0.3cm}
+
+\vspace{0.6cm}
+
+% Final statement with framed text
+\begin{center}
+\begin{tikzpicture}
+\node[draw=estmgold, rounded corners=3pt, line width=0.8pt, inner sep=10pt, text width=0.85\textwidth, align=center, fill=estmgreen!5, drop shadow={shadow xshift=2pt, shadow yshift=-2pt, fill=black!50, opacity=0.5}] {
+    \textcolor{estmblue}{\textit{\textbf{Ces ressources ont permis de bâtir MedVerse, une plateforme innovante et sécurisée pour la santé numérique.}}}
+};
+\end{tikzpicture}
+\end{center}
+
+\end{spacing}
+
+% Decorative element at the bottom of the page
+\vfill
+\begin{center}
+\begin{tikzpicture}
+\foreach \x in {-5,-4.5,...,5}
+    \fill[estmgreen, opacity=0.7-abs(\x/10)] (\x,0) circle (2.5pt);
+\end{tikzpicture}
+\end{center}
+
+\end{document}

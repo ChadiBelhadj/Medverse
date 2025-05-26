@@ -1,0 +1,59 @@
+2025-05-16 13:02:47,250 - database - INFO - Tentative de connexion à MongoDB: mongodb://localhost:27017
+2025-05-16 13:02:47,267 - database - INFO - Connecté à MongoDB: mongodb://localhost:27017, base: medical_ai_platform
+2025-05-16 13:02:47,267 - database - INFO - Version MongoDB: 8.0.8
+2025-05-16 13:02:47,268 - database - INFO - Initialisation du client asynchrone MongoDB: mongodb://localhost:27017
+2025-05-16 13:02:47,271 - database - INFO - Client asynchrone MongoDB initialisé pour la base: medical_ai_platform
+2025-05-16 13:02:47,284 - database - INFO - Index MongoDB créés avec succès
+2025-05-16 13:02:47,925 - blockchain_register - ERROR - Erreur lors de l'importation des modules: No module named 'Crypto'
+2025-05-16 13:08:43,301 - blockchain_register - INFO - Patch appliqué: Cryptodome est maintenant accessible via Crypto
+2025-05-16 13:08:44,367 - database - INFO - Tentative de connexion à MongoDB: mongodb://localhost:27017
+2025-05-16 13:08:44,390 - database - INFO - Connecté à MongoDB: mongodb://localhost:27017, base: medical_ai_platform
+2025-05-16 13:08:44,391 - database - INFO - Version MongoDB: 8.0.8
+2025-05-16 13:08:44,391 - database - INFO - Initialisation du client asynchrone MongoDB: mongodb://localhost:27017
+2025-05-16 13:08:44,396 - database - INFO - Client asynchrone MongoDB initialisé pour la base: medical_ai_platform
+2025-05-16 13:08:44,410 - database - INFO - Index MongoDB créés avec succès
+2025-05-16 13:08:48,586 - blockchain_register - INFO - Modules importés avec succès
+2025-05-16 13:08:48,589 - blockchain_register - INFO - Démarrage du script d'enregistrement blockchain...
+2025-05-16 13:08:48,589 - blockchain_register - INFO - Démarrage de l'enregistrement blockchain pour tous les patients...
+2025-05-16 13:08:48,675 - blockchain_register - INFO - Nombre total de patients à enregistrer: 2
+2025-05-16 13:08:48,679 - blockchain_register - INFO - [1/2] Enregistrement du patient 6813aad6938f989914d18fb9...
+2025-05-16 13:08:49,602 - blockchain_register - INFO - Enregistrement du patient 'BUG SHADOW' dans la blockchain
+2025-05-16 13:08:51,899 - blockchain_register - INFO - Patient enregistré dans le registre blockchain: True
+2025-05-16 13:09:03,992 - blockchain_register - INFO - Informations médicales enregistrées dans la blockchain avec ID: cdb17345f41ae3552e902979e1f989d220c1635aab5e405b21e2527dbce97b9a
+2025-05-16 13:09:05,058 - blockchain_register - INFO - [2/2] Enregistrement du patient 68247eb4a9d8ed7cdfa9e7df...
+2025-05-16 13:09:05,582 - blockchain_register - INFO - Enregistrement du patient 'Omar Bouhaddach' dans la blockchain
+2025-05-16 13:09:06,337 - blockchain_register - WARNING - Le patient est peut-être déjà enregistré: {'code': -32000, 'message': 'insufficient funds for gas * price + value: balance 36550948176755465, tx cost 41145399959200000, overshot 4594451782444535'}
+2025-05-16 13:09:07,019 - blockchain_register - INFO - ==================================================
+2025-05-16 13:09:07,020 - blockchain_register - INFO - RÉSUMÉ DE L'OPÉRATION
+2025-05-16 13:09:07,020 - blockchain_register - INFO - Total des patients traités: 2
+2025-05-16 13:09:07,021 - blockchain_register - INFO - Enregistrements réussis: 1
+2025-05-16 13:09:07,021 - blockchain_register - INFO - Échecs: 1
+2025-05-16 13:09:07,022 - blockchain_register - INFO - ==================================================
+2025-05-16 13:09:07,022 - blockchain_register - INFO - Script terminé avec succès
+2025-05-16 13:09:07,024 - blockchain_register - INFO - Connexion MongoDB fermée
+2025-05-16 13:13:53,345 - blockchain_register - INFO - Patch appliqué: Cryptodome est maintenant accessible via Crypto
+2025-05-16 13:13:54,327 - database - INFO - Tentative de connexion à MongoDB: mongodb://localhost:27017
+2025-05-16 13:13:54,356 - database - INFO - Connecté à MongoDB: mongodb://localhost:27017, base: medical_ai_platform
+2025-05-16 13:13:54,357 - database - INFO - Version MongoDB: 8.0.8
+2025-05-16 13:13:54,357 - database - INFO - Initialisation du client asynchrone MongoDB: mongodb://localhost:27017
+2025-05-16 13:13:54,360 - database - INFO - Client asynchrone MongoDB initialisé pour la base: medical_ai_platform
+2025-05-16 13:13:54,373 - database - INFO - Index MongoDB créés avec succès
+2025-05-16 13:13:58,066 - blockchain_register - INFO - Modules importés avec succès
+2025-05-16 13:13:58,068 - blockchain_register - INFO - Démarrage du script d'enregistrement blockchain...
+2025-05-16 13:13:58,069 - blockchain_register - INFO - Démarrage de l'enregistrement blockchain pour tous les patients...
+2025-05-16 13:13:58,094 - blockchain_register - INFO - Nombre total de patients à enregistrer: 2
+2025-05-16 13:13:58,098 - blockchain_register - INFO - [1/2] Enregistrement du patient 6813aad6938f989914d18fb9...
+2025-05-16 13:13:59,143 - blockchain_register - INFO - Enregistrement du patient 'BUG SHADOW' dans la blockchain
+2025-05-16 13:14:03,941 - blockchain_register - INFO - Patient enregistré dans le registre blockchain: False
+2025-05-16 13:15:05,804 - blockchain_register - INFO - Informations médicales enregistrées dans la blockchain avec ID: 50afe6970fa5a92ef252ceedb04737633edb812ca33b47d383bda1517b6fd6d2
+2025-05-16 13:15:06,826 - blockchain_register - INFO - [2/2] Enregistrement du patient 68247eb4a9d8ed7cdfa9e7df...
+2025-05-16 13:15:07,366 - blockchain_register - INFO - Enregistrement du patient 'Omar Bouhaddach' dans la blockchain
+2025-05-16 13:15:08,115 - blockchain_register - WARNING - Le patient est peut-être déjà enregistré: {'code': -32000, 'message': 'insufficient funds for gas * price + value: balance 11366521801076843, tx cost 32558168023200000, overshot 21191646222123157'}
+2025-05-16 13:15:08,784 - blockchain_register - INFO - ==================================================
+2025-05-16 13:15:08,785 - blockchain_register - INFO - RÉSUMÉ DE L'OPÉRATION
+2025-05-16 13:15:08,785 - blockchain_register - INFO - Total des patients traités: 2
+2025-05-16 13:15:08,786 - blockchain_register - INFO - Enregistrements réussis: 1
+2025-05-16 13:15:08,786 - blockchain_register - INFO - Échecs: 1
+2025-05-16 13:15:08,787 - blockchain_register - INFO - ==================================================
+2025-05-16 13:15:08,787 - blockchain_register - INFO - Script terminé avec succès
+2025-05-16 13:15:08,789 - blockchain_register - INFO - Connexion MongoDB fermée

@@ -1,0 +1,21 @@
+{
+  "name": "diabetes_model",
+  "version": "1.0",
+  "description": "Mod\u00e8le de pr\u00e9diction du diab\u00e8te (Random Forest)",
+  "input_format": "tabular",
+  "output_format": "classification",
+  "class_names": [
+    "Non diab\u00e9tique",
+    "Diab\u00e9tique"
+  ],
+  "input_features": [
+    "Grossesses",
+    "Glucose",
+    "Pression art\u00e9rielle",
+    "\u00c9paisseur de peau",
+    "Insuline",
+    "IMC",
+    "Fonction pedigree du diab\u00e8te",
+    "\u00c2ge"
+  ]
+}
