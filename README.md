@@ -230,7 +230,7 @@ journey
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=28&duration=4000&pause=1000&color=32CD32&center=true&vCenter=true&width=800&lines=🎓+Student+-+Higher+School+of+Technology;📍+Meknes%2C+Morocco)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=28&duration=4000&pause=1000&color=32CD32&center=true&vCenter=true&width=800&lines=🎓+Student+-+Higher+School+of+Technology;📍+Casablanca%2C+Morocco)](https://git.io/typing-svg)
 
 <img src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" width="400px" />
 
