@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "date-fns": "^4.1.0",
+    "react-toastify": "^11.0.5"
+  },
+  "devDependencies": {
+    "@craco/craco": "^7.1.0",
+    "@types/date-fns": "^2.5.3",
+    "path-browserify": "^1.0.1",
+    "stream-browserify": "^3.0.0"
+  }
+}

@@ -1,0 +1,283 @@
+# Medical AI Platform - Backend Architecture Description
+
+## Overview
+
+The Medical AI Platform is a sophisticated Python-based web application designed to facilitate healthcare management and AI-powered diagnostics. The backend is built using FastAPI, a modern, high-performance web framework for building APIs with Python, and MongoDB as its database solution. The system integrates artificial intelligence capabilities for medical image analysis and disease prediction, particularly focusing on conditions like diabetes, liver disease, heart failure, and anemia.
+
+The platform serves as an integrated solution for three primary user types: patients seeking medical analysis, doctors providing diagnoses and treatment, and researchers analyzing anonymized medical data. The system leverages modern web technologies and machine learning algorithms to provide accurate disease predictions and comprehensive medical reports.
+
+## Technical Stack
+
+- **Web Framework**: FastAPI (asynchronous Python web framework)
+- **Database**: MongoDB with both synchronous (PyMongo) and asynchronous (Motor) drivers
+- **Authentication**: JWT token-based authentication with optional blockchain integration
+- **AI/ML**: Multiple machine learning models for different diseases (Random Forest, Neural Networks)
+- **Data Visualization**: Matplotlib, Seaborn, Plotly, Chart.js
+- **PDF Generation**: ReportLab for creating detailed medical reports
+- **Image Processing**: OCR capabilities for extracting data from medical documents
+- **Blockchain Integration**: Ethereum (MetaMask) for secure authentication and wallet management
+
+## Core Directory Structure
+
+### 1. `app/` - Application Core
+   - **main.py**: The entry point for the FastAPI application, setting up middleware, routers, and general app configuration. Defines the API endpoints that are exposed to the client applications.
+   - **routers/**: Contains route definitions that are imported into the main application.
+   - **__init__.py**: Package definition file that may contain shared application constants and configuration.
+
+### 2. `config/` - Configuration Management
+   - **database.py**: Establishes connections to MongoDB using both synchronous (PyMongo) and asynchronous (Motor) clients. Creates database indexes for optimized queries, sets up collection references, and implements fallback mechanisms for database connection failures.
+   - **settings.py**: Contains application settings and environment variables configuration. Uses Pydantic's BaseSettings for type validation of configuration parameters.
+
+### 3. `models/` - Data Models
+   - **doctor.py**: Pydantic model for doctor user data, including professional credentials, specialty, and wallet address for blockchain integration.
+   - **patient.py**: Pydantic model for patient data including personal and medical information, communication preferences, emergency contacts, and health metrics specific to different conditions (diabetes, liver disease, etc.).
+   - **researcher.py**: Pydantic model for researcher user data, including fields for institution affiliation, research focus, and access level.
+
+### 4. `routers/` - API Endpoint Definitions
+   - **auth.py**: Authentication and authorization endpoints for user login, registration, token refresh, and password reset functionality.
+   - **ai.py**: Endpoints for AI model prediction and processing, including model selection, prediction requests, and result retrieval.
+   - **doctor.py**: Doctor-specific endpoints for patient management, viewing assigned patients, updating medical records, and validating AI predictions.
+   - **patients.py**: Patient management and data access endpoints for registration, profile updates, and viewing their own medical records.
+   - **images.py**: Image upload and management endpoints with support for various medical image formats and metadata extraction.
+   - **liver_dataset.py**: Endpoints for managing and querying liver disease datasets, including data upload, retrieval, and analysis.
+   - **reports.py**: Medical report generation and management endpoints for creating, viewing, and sharing detailed medical assessments.
+   - **researcher.py**: Researcher-specific endpoints for accessing anonymized data, running statistical analyses, and exporting research datasets.
+
+### 5. `routes/` - Route Implementations
+   - **ai_result.py**: Implementation of AI result handling, storage, and retrieval, with specific logic for each disease type.
+   - **consent.py**: Patient consent management implementation for data sharing and research participation, with audit trails.
+   - **image.py**: Image processing route implementations including upload handling, metadata extraction, and image analysis preparation.
+   - **liver_dataset.py**: Liver dataset handling implementations for managing and processing specialized liver disease information.
+   - **user.py**: User management route implementations including registration, authentication, profile management, and role-based access control.
+
+### 6. `scripts/` - Utility Scripts
+   - **add_test_data.py**: Script to populate the database with test data for development and testing purposes.
+   - Additional utility scripts may include database migration tools, model training scripts, and system maintenance utilities.
+
+### 7. `services/` - Business Logic Implementation
+   - **ai_service.py**: Core AI-related services (153KB, 3436 lines), including:
+     - Image analysis and feature extraction
+     - Loading and utilizing multiple disease prediction models
+     - Result interpretation and diagnosis formulation
+     - Visualization generation (Plotly, Matplotlib)
+     - PDF report creation with detailed medical analysis
+     - Disease-specific prediction logic (diabetes, liver, heart failure, anemia, thyroid)
+   - **image_service.py**: Services for image processing (9.1KB, 246 lines) including:
+     - Image upload and validation
+     - Metadata extraction
+     - OCR text extraction from medical documents
+     - Image storage and retrieval with access control
+   - **liver_dataset_service.py**: Services for liver dataset operations (6.6KB, 154 lines), including data collection, normalization, analysis, and result interpretation.
+   - **report_service.py**: Services for generating and managing medical reports (5.1KB, 134 lines), including customized report templates for different diseases and user roles.
+   - **user_service.py**: User management and authentication services (6.8KB, 202 lines), handling user creation, authentication, role management, and session control.
+
+### 8. `uploads/` - Storage for Uploaded Files
+   - Directory for storing user-uploaded medical images and other files.
+   - Organized by user ID and file type for efficient retrieval.
+   - May include access control at the filesystem level.
+
+### 9. `utils/` - Utility Functions
+   - **ai_loader.py**: Utilities for loading AI models and handling prediction pipelines.
+   - **diabetes_extractor.py**: Specialized functions for extracting diabetes-related data from medical documents.
+   - **heart_failure_extractor.py**: Tools for extracting and processing heart failure indicators from medical images.
+   - **liver_extractor.py**: Utilities for detecting and interpreting liver function values from reports.
+   - **thyroid_extractor.py**: Functions for extracting thyroid test results from medical documents.
+   - **anemia_predictor.py**: Specialized prediction tools for anemia diagnosis.
+   - **simple_diabetes_predictor.py**: Lightweight prediction model for diabetes screening.
+
+### 10. Root-Level Files
+   - **main.py**: Main application entry point (1.2KB, 42 lines) that configures the FastAPI app, sets up CORS middleware, and includes all routers.
+   - **requirements.txt**: Python dependencies for the project (487B, 27 lines), specifying exact versions for reproducibility.
+   - **add_doctor_wallet.py** (3.5KB, 102 lines), **add_wallet_direct.py** (1.8KB, 51 lines): Scripts for blockchain wallet integration, connecting doctor accounts to Ethereum addresses.
+   - **check_metamask_auth.py** (3.6KB, 100 lines), **eth_patch.py** (1.0KB, 33 lines): Blockchain authentication utilities for validating MetaMask signatures and handling Web3 authentication.
+   - **test_db_connection.py** (3.6KB, 87 lines), **test_crypto.py** (533B, 17 lines): Testing utilities for database connectivity and cryptographic functions.
+   - **plan.txt** (5.0KB, 86 lines): Development roadmap outlining the platform's features and implementation priorities.
+
+## Detailed Data Flow
+
+### 1. User Authentication Flow
+1. Client sends credentials to `/auth/login` endpoint
+2. `auth.py` router validates credentials using `user_service.py`
+3. If valid, JWT token is generated and returned to client
+4. Client includes token in Authorization header for subsequent requests
+5. Optional: MetaMask authentication via `check_metamask_auth.py` for blockchain-based verification
+
+### 2. Image Upload and Analysis Flow
+1. Client uploads medical image to `/images/upload` endpoint
+2. `images.py` router processes upload using `image_service.py`
+3. Image is saved to `uploads/` directory and metadata stored in MongoDB
+4. Client requests analysis via `/ai/analyze/{image_id}` endpoint
+5. `ai.py` router calls `ai_service.py` to process image and generate prediction
+6. Results are stored in MongoDB's `ai_results` collection
+7. Client retrieves results via `/ai/results/{result_id}` endpoint
+
+### 3. Medical Report Generation Flow
+1. Doctor requests report generation via `/reports/generate` endpoint
+2. `reports.py` router calls `report_service.py`
+3. Report service retrieves patient data, AI results, and doctor information
+4. `ai_service.py` generates visualizations and detailed analysis
+5. PDF report is generated using ReportLab library
+6. Report is stored in MongoDB and link returned to client
+
+## AI Models and Algorithms
+
+### 1. Diabetes Prediction
+- **Model Type**: Random Forest Classifier (based on file references)
+- **Features**: Glucose levels, blood pressure, skin thickness, insulin, BMI, age, pregnancies
+- **Implementation**: `simple_diabetes_predictor.py` and advanced implementation in `ai_service.py`
+- **Visualization**: Generates factor importance plots, risk assessment charts, and comparative analysis
+
+### 2. Liver Disease Detection
+- **Model Type**: Likely ensemble model (based on file structure)
+- **Features**: Liver enzymes (AST, ALT), bilirubin levels, and related clinical indicators
+- **Implementation**: `liver_predictor.py` with data extraction via `liver_extractor.py`
+- **Dataset Management**: Dedicated collection and services for liver dataset handling
+
+### 3. Heart Failure Prediction
+- **Model Type**: Referenced in `README_HEART_FAILURE.md` and implemented in `heart_failure_predictor.py`
+- **Features**: Likely includes ejection fraction, serum creatinine, and other cardiac metrics
+- **Data Extraction**: Automated extraction from medical reports via `heart_failure_extractor.py`
+
+### 4. Anemia Detection
+- **Model Type**: Multiple models referenced (simple and advanced) in `ai_service.py`
+- **Implementation**: `anemia_predictor.py` with specialized analysis logic
+
+### 5. Thyroid Disease Analysis
+- **Features**: Thyroid hormone levels (TSH, T3, T4) extracted via `thyroid_extractor.py`
+- **Prediction**: Implemented in `thyroid_predictor.py` and integrated in `ai_service.py`
+
+## Database Schema Details
+
+### Users Collection
+- **_id**: ObjectId (MongoDB document identifier)
+- **email**: String (unique index)
+- **password_hash**: String (hashed user password)
+- **role**: String (patient, doctor, researcher)
+- **name**: String (user's full name)
+- **created_at**: DateTime (account creation timestamp)
+- **last_login**: DateTime (most recent login)
+- **profile**: Object (role-specific profile information)
+- **settings**: Object (user preferences and settings)
+- **walletAddress**: String (optional, for blockchain integration)
+
+### Patients Collection
+- **_id**: ObjectId
+- **name**: String
+- **age**: Integer
+- **gender**: String
+- **condition**: String (medical condition)
+- **status**: String (current status: Stable, Critical, etc.)
+- **phone**: String
+- **email**: String (unique index)
+- **notes**: String (medical notes)
+- **assignedDoctor**: String (doctor reference)
+- **identifier**: String (CIN/Passport number)
+- **walletAddress**: String (optional)
+- **bloodSugar**: String (optional)
+- **bloodPressure**: String (optional)
+- **enzymesHépatiques**: String (optional)
+- **bilirubine**: String (optional)
+- **comm_preferences**: Object (communication preferences)
+- **emergency_contact**: Object (emergency contact information)
+
+### Images Collection
+- **_id**: ObjectId
+- **owner_id**: ObjectId (reference to user)
+- **file_path**: String (path to image in uploads directory)
+- **image_type**: String (type of medical image)
+- **created_at**: DateTime
+- **extracted_text**: String (OCR-extracted text)
+- **has_ai_analysis**: Boolean
+- **metadata**: Object (image-specific metadata)
+
+### AI Results Collection
+- **_id**: ObjectId
+- **image_id**: ObjectId (reference to image)
+- **user_id**: ObjectId (reference to user)
+- **model_name**: String (which AI model was used)
+- **model_version**: String
+- **prediction**: Object (prediction results)
+- **probability**: Number (confidence score)
+- **diagnosis**: String (diagnostic message)
+- **findings**: Object (detailed analysis findings)
+- **extracted_text**: String (from image)
+- **processing_time**: Number (time taken to process)
+- **created_at**: DateTime
+- **doctor_validated**: Boolean
+- **doctor_id**: ObjectId (reference to validating doctor)
+- **doctor_notes**: String (optional notes from doctor)
+
+### Reports Collection
+- **_id**: ObjectId
+- **result_id**: ObjectId (reference to AI result)
+- **disease_type**: String
+- **patient_id**: ObjectId
+- **doctor_id**: ObjectId
+- **generated_at**: DateTime
+- **pdf_path**: String (path to generated PDF)
+- **summary**: String
+- **recommendations**: Array (of recommendation strings)
+- **visualizations**: Object (embedded visualization references)
+
+## Security Implementation Details
+
+### 1. JWT Token Authentication
+- Token generation with expiration time
+- Refresh token mechanism for extended sessions
+- Token validation middleware for protected routes
+- Role-based access validation
+
+### 2. Password Security
+- Password hashing using secure algorithms
+- Password validation rules enforced during registration
+- Secure password reset mechanism
+
+### 3. Blockchain Authentication
+- MetaMask signature validation
+- Ethereum address verification
+- Wallet address association with user accounts
+
+### 4. Data Access Control
+- Role-based access to endpoints and data
+- Patient-specific data only accessible to the patient and their assigned doctor
+- Researcher access limited to anonymized data with patient consent
+- Comprehensive logging of all data access attempts
+
+### 5. Patient Consent Management
+- Granular consent options for data usage
+- Audit trails for consent changes
+- Research data access governed by consent status
+
+### 6. API Security
+- CORS configuration to restrict domain access
+- Input validation using Pydantic models
+- Rate limiting to prevent abuse
+- Secure headers configuration
+
+## Deployment Considerations
+
+### 1. Environment Configuration
+- Environment-specific settings via `.env` file
+- Secure credential management
+- Database connection string configuration
+
+### 2. Scalability
+- Asynchronous API endpoints for handling high concurrency
+- Database indexing for query optimization
+- Potential for containerization with Docker
+
+### 3. Monitoring and Logging
+- Comprehensive logging system for application events
+- Error tracking and reporting
+- Performance monitoring capabilities
+
+### 4. Model Management
+- External model storage and versioning
+- Model loading utilities that handle multiple versions
+- Model performance tracking
+
+## Conclusion
+
+The Medical AI Platform backend is a sophisticated system that combines modern web technologies with artificial intelligence and blockchain capabilities to provide a comprehensive healthcare management solution. It serves multiple user types (patients, doctors, researchers) with tailored experiences while maintaining security and data privacy. The modular architecture allows for easy extension and maintenance of the system.
+
+The platform's strengths lie in its integration of multiple AI models for diverse disease prediction, robust security mechanisms including blockchain integration, and comprehensive report generation capabilities. The code organization follows best practices for maintainability and scalability, with clear separation of concerns between routers, services, and data models. 

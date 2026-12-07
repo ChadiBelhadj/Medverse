@@ -1,0 +1,108 @@
+Backend/
+├── app/
+│   ├── __init__.py
+│   ├── main.py                  # Application core setup
+│   └── routers/                 # Route imports
+│       └── __init__.py
+├── config/
+│   ├── __init__.py
+│   ├── database.py              # MongoDB connection
+│   └── settings.py              # Environment configuration
+├── models/                      # Data Models (Pydantic)
+│   ├── doctor.py                # Doctor user model
+│   ├── patient.py               # Patient data model
+│   └── researcher.py            # Researcher user model
+├── routers/                     # API Endpoints
+│   ├── __init__.py
+│   ├── ai.py                    # AI prediction endpoints
+│   ├── auth.py                  # Authentication endpoints
+│   ├── doctor.py                # Doctor-specific endpoints
+│   ├── images.py                # Image management
+│   ├── liver_dataset.py         # Liver dataset endpoints
+│   ├── patients.py              # Patient management
+│   ├── reports.py               # Report generation
+│   └── researcher.py            # Researcher access
+├── routes/                      # Route Implementations
+│   ├── __init__.py
+│   ├── ai_result.py             # AI result handling
+│   ├── consent.py               # Consent management
+│   ├── image.py                 # Image processing
+│   ├── liver_dataset.py         # Liver dataset handling
+│   └── user.py                  # User management
+├── scripts/
+│   └── add_test_data.py         # Database population
+├── services/                    # Business Logic
+│   ├── __init__.py
+│   ├── ai_service.py            # AI prediction services
+│   ├── image_service.py         # Image processing services
+│   ├── liver_dataset_service.py # Liver data services
+│   ├── report_service.py        # Report generation services
+│   └── user_service.py          # User management services
+├── uploads/                     # File Storage Directory
+├── utils/                       # Utility Functions
+│   ├── ai_loader.py             # AI model loading utilities
+│   ├── diabetes_extractor.py    # Diabetes data extraction
+│   ├── heart_failure_extractor.py # Heart failure data extraction
+│   ├── liver_extractor.py       # Liver data extraction
+│   ├── thyroid_extractor.py     # Thyroid data extraction
+│   ├── anemia_predictor.py      # Anemia prediction utilities
+│   └── simple_diabetes_predictor.py # Diabetes prediction
+├── requirements.txt             # Python dependencies
+├── add_doctor_wallet.py         # Blockchain wallet integration
+├── add_wallet_direct.py         # Direct wallet management
+├── check_metamask_auth.py       # MetaMask authentication
+├── eth_patch.py                 # Ethereum integration utilities
+├── test_db_connection.py        # Database testing
+└── test_crypto.py               # Cryptography testing
+
+# Data Flow Diagram:
+
+┌───────────┐      ┌──────────┐      ┌────────────┐      ┌────────────┐
+│  Client   │──────►  Router  │──────►  Service   │──────►  Database  │
+│ (React.js)│◄──────│  Layer  │◄──────│   Layer   │◄──────│ (MongoDB) │
+└───────────┘      └──────────┘      └────────────┘      └────────────┘
+                        │                   │
+                        │                   │
+                        ▼                   ▼
+                  ┌──────────┐      ┌────────────┐      ┌────────────┐
+                  │   Auth   │      │  External  │      │ File System│
+                  │Middleware│      │ AI Models  │      │  (uploads) │
+                  └──────────┘      └────────────┘      └────────────┘
+
+# Dependency Diagram:
+
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│    main.py  │────►│   routers   │────►│   services  │
+└─────────────┘     └─────────────┘     └─────────────┘
+       │                   │                   │
+       │                   │                   │
+       ▼                   ▼                   ▼
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│    config   │────►│    routes   │────►│    utils    │
+└─────────────┘     └─────────────┘     └─────────────┘
+       │                   │                   │
+       │                   │                   │
+       ▼                   ▼                   ▼
+┌─────────────┐     ┌─────────────┐     ┌─────────────┐
+│   database  │◄────┤    models   │◄────┤  AI Models  │
+└─────────────┘     └─────────────┘     └─────────────┘
+
+# User Role Access Hierarchy:
+
+┌─────────────────────────────────────────────────┐
+│                 System Admin                    │
+└───────────────────────┬─────────────────────────┘
+                        │
+          ┌─────────────┴─────────────┐
+          │                           │
+┌─────────▼───────────┐     ┌─────────▼───────────┐
+│        Doctor       │     │      Researcher     │
+└─────────┬───────────┘     └─────────────────────┘
+          │
+┌─────────▼───────────┐
+│       Patient       │
+└───────────▲─────────┘
+          │
+┌─────────┴───────────┐
+│  Anonymous Visitor  │
+└─────────────────────┘ 
